@@ -1,0 +1,3055 @@
+diff --git a/Makefile b/Makefile
+index 63ce43e..b3f67be 100755
+--- a/Makefile
++++ b/Makefile
+@@ -1,27 +1,27 @@
+-EXTRA_CFLAGS += $(USER_EXTRA_CFLAGS) -fno-pie
+-EXTRA_CFLAGS += -O3
+-EXTRA_CFLAGS += -Wno-unused-variable
+-#EXTRA_CFLAGS += -Wno-unused-value
+-EXTRA_CFLAGS += -Wno-unused-label
+-#EXTRA_CFLAGS += -Wno-unused-parameter
+-EXTRA_CFLAGS += -Wno-unused-function
+-EXTRA_CFLAGS += -Wno-implicit-fallthrough
+-EXTRA_CFLAGS += -Wno-cast-function-type
+-EXTRA_CFLAGS += -Wno-missing-declarations
+-EXTRA_CFLAGS += -Wno-missing-prototypes
+-#EXTRA_CFLAGS += -Wno-error=cast-function-type
+-#EXTRA_CFLAGS += -Wno-parentheses-equality
+-#EXTRA_CFLAGS += -Wno-error=incompatible-pointer-types
+-EXTRA_CFLAGS += -Wno-stringop-overread
+-#EXTRA_CFLAGS += -Wno-pointer-bool-conversion
+-EXTRA_CFLAGS += -Wno-unknown-pragmas
+-#EXTRA_CFLAGS += -Wno-unused
+-EXTRA_CFLAGS += -Wno-address
+-EXTRA_CFLAGS += -Wno-vla -g
+-
+-EXTRA_CFLAGS += -I$(src)/include -I$(srctree)/$(src)/include
+-EXTRA_CFLAGS += -I$(src)/hal/phydm -I$(srctree)/$(src)/hal/phydm
+-EXTRA_LDFLAGS += --strip-debug -O3
++ccflags-y += $(USER_EXTRA_CFLAGS) -fno-pie
++ccflags-y += -O3
++ccflags-y += -Wno-unused-variable
++#ccflags-y += -Wno-unused-value
++ccflags-y += -Wno-unused-label
++#ccflags-y += -Wno-unused-parameter
++ccflags-y += -Wno-unused-function
++ccflags-y += -Wno-implicit-fallthrough
++ccflags-y += -Wno-cast-function-type
++ccflags-y += -Wno-missing-declarations
++ccflags-y += -Wno-missing-prototypes
++#ccflags-y += -Wno-error=cast-function-type
++#ccflags-y += -Wno-parentheses-equality
++#ccflags-y += -Wno-error=incompatible-pointer-types
++ccflags-y += -Wno-stringop-overread
++#ccflags-y += -Wno-pointer-bool-conversion
++ccflags-y += -Wno-unknown-pragmas
++#ccflags-y += -Wno-unused
++ccflags-y += -Wno-address
++ccflags-y += -Wno-vla -g
++
++ccflags-y += -I$(src)/include -I$(srctree)/$(src)/include
++ccflags-y += -I$(src)/hal/phydm -I$(srctree)/$(src)/hal/phydm
++ldflags-y += --strip-debug -O3
+ 
+ ########################## WIFI IC ############################
+ CONFIG_RTL8812A = y
+@@ -189,12 +189,12 @@ endif
+ 
+ ifeq ($(CONFIG_RTL8812A)_$(CONFIG_RTL8821A)_$(CONFIG_RTL8814A), y_y_y)
+ 
+-EXTRA_CFLAGS += -DDRV_NAME=\"rtl88XXau\"
++ccflags-y += -DDRV_NAME=\"rtl88XXau\"
+ ifeq ($(CONFIG_USB_HCI), y)
+ USER_MODULE_NAME = 88XXau
+ endif
+ else
+-EXTRA_CFLAGS += -DDRV_NAME=\"rtl8812au\"
++ccflags-y += -DDRV_NAME=\"rtl8812au\"
+ endif
+ 
+ _OS_INTFS_FILES :=	os_dep/osdep_service.o \
+@@ -230,10 +230,10 @@ _HAL_INTFS_FILES :=	hal/hal_intf.o \
+ 			hal/led/hal_$(HCI_NAME)_led.o
+ 
+ 
+-EXTRA_CFLAGS += -I$(src)/platform -I$(srctree)/$(src)/platform
++ccflags-y += -I$(src)/platform -I$(srctree)/$(src)/platform
+ _PLATFORM_FILES := platform/platform_ops.o
+ 
+-EXTRA_CFLAGS += -I$(src)/hal/btc -I$(srctree)/$(src)/hal/btc
++ccflags-y += -I$(src)/hal/btc -I$(srctree)/$(src)/hal/btc
+ 
+ 
+ ########### HAL_RTL8812A_RTL8821A #################################
+@@ -292,7 +292,7 @@ endif
+ endif
+ 
+ ifeq ($(CONFIG_RTL8812A), y)
+-EXTRA_CFLAGS += -DCONFIG_RTL8812A
++ccflags-y += -DCONFIG_RTL8812A
+ _HAL_INTFS_FILES +=	hal/rtl8812a/hal8812a_fw.o
+ endif
+ 
+@@ -310,7 +310,7 @@ endif
+ endif
+ endif
+ 
+-EXTRA_CFLAGS += -DCONFIG_RTL8821A
++ccflags-y += -DCONFIG_RTL8821A
+ 
+ _HAL_INTFS_FILES +=	hal/rtl8812a/hal8821a_fw.o
+ endif
+@@ -331,7 +331,7 @@ endif
+ ########### HAL_RTL8814A #################################
+ ifeq ($(CONFIG_RTL8814A), y)
+ ## ADD NEW VHT MP HW TX MODE ##
+-#EXTRA_CFLAGS += -DCONFIG_MP_VHT_HW_TX_MODE
++#ccflags-y += -DCONFIG_MP_VHT_HW_TX_MODE
+ CONFIG_MP_VHT_HW_TX_MODE = n
+ ##########################################
+ RTL871X = rtl8814a
+@@ -339,7 +339,7 @@ ifeq ($(CONFIG_USB_HCI), y)
+ MODULE_NAME = 8814au
+ endif
+ 
+-EXTRA_CFLAGS += -DCONFIG_RTL8814A
++ccflags-y += -DCONFIG_RTL8814A
+ 
+ _HAL_INTFS_FILES +=  hal/HalPwrSeqCmd.o \
+ 					hal/$(RTL871X)/Hal8814PwrSeq.o \
+@@ -390,274 +390,274 @@ endif
+ 
+ ifeq ($(CONFIG_USB_HCI), y)
+ ifeq ($(CONFIG_USB_AUTOSUSPEND), y)
+-EXTRA_CFLAGS += -DCONFIG_USB_AUTOSUSPEND
++ccflags-y += -DCONFIG_USB_AUTOSUSPEND
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_MP_INCLUDED), y)
+ #MODULE_NAME := $(MODULE_NAME)_mp
+-EXTRA_CFLAGS += -DCONFIG_MP_INCLUDED
++ccflags-y += -DCONFIG_MP_INCLUDED
+ endif
+ 
+ ifeq ($(CONFIG_POWER_SAVING), y)
+-EXTRA_CFLAGS += -DCONFIG_POWER_SAVING
++ccflags-y += -DCONFIG_POWER_SAVING
+ endif
+ 
+ ifeq ($(CONFIG_HW_PWRP_DETECTION), y)
+-EXTRA_CFLAGS += -DCONFIG_HW_PWRP_DETECTION
++ccflags-y += -DCONFIG_HW_PWRP_DETECTION
+ endif
+ 
+ ifeq ($(CONFIG_BT_COEXIST), y)
+-EXTRA_CFLAGS += -DCONFIG_BT_COEXIST
++ccflags-y += -DCONFIG_BT_COEXIST
+ endif
+ 
+ ifeq ($(CONFIG_INTEL_WIDI), y)
+-EXTRA_CFLAGS += -DCONFIG_INTEL_WIDI
++ccflags-y += -DCONFIG_INTEL_WIDI
+ endif
+ 
+ ifeq ($(CONFIG_WAPI_SUPPORT), y)
+-EXTRA_CFLAGS += -DCONFIG_WAPI_SUPPORT
++ccflags-y += -DCONFIG_WAPI_SUPPORT
+ endif
+ 
+ ifeq ($(CONFIG_EFUSE_CONFIG_FILE), y)
+-EXTRA_CFLAGS += -DCONFIG_EFUSE_CONFIG_FILE
++ccflags-y += -DCONFIG_EFUSE_CONFIG_FILE
+ 
+ #EFUSE_MAP_PATH
+ USER_EFUSE_MAP_PATH ?=
+ ifneq ($(USER_EFUSE_MAP_PATH),)
+-EXTRA_CFLAGS += -DEFUSE_MAP_PATH=\"$(USER_EFUSE_MAP_PATH)\"
++ccflags-y += -DEFUSE_MAP_PATH=\"$(USER_EFUSE_MAP_PATH)\"
+ else ifeq ($(MODULE_NAME), 8189es)
+-EXTRA_CFLAGS += -DEFUSE_MAP_PATH=\"/system/etc/wifi/wifi_efuse_8189e.map\"
++ccflags-y += -DEFUSE_MAP_PATH=\"/system/etc/wifi/wifi_efuse_8189e.map\"
+ else ifeq ($(MODULE_NAME), 8723bs)
+-EXTRA_CFLAGS += -DEFUSE_MAP_PATH=\"/system/etc/wifi/wifi_efuse_8723bs.map\"
++ccflags-y += -DEFUSE_MAP_PATH=\"/system/etc/wifi/wifi_efuse_8723bs.map\"
+ else
+-EXTRA_CFLAGS += -DEFUSE_MAP_PATH=\"/system/etc/wifi/wifi_efuse_$(MODULE_NAME).map\"
++ccflags-y += -DEFUSE_MAP_PATH=\"/system/etc/wifi/wifi_efuse_$(MODULE_NAME).map\"
+ endif
+ 
+ #WIFIMAC_PATH
+ USER_WIFIMAC_PATH ?=
+ ifneq ($(USER_WIFIMAC_PATH),)
+-EXTRA_CFLAGS += -DWIFIMAC_PATH=\"$(USER_WIFIMAC_PATH)\"
++ccflags-y += -DWIFIMAC_PATH=\"$(USER_WIFIMAC_PATH)\"
+ else
+-EXTRA_CFLAGS += -DWIFIMAC_PATH=\"/data/wifimac.txt\"
++ccflags-y += -DWIFIMAC_PATH=\"/data/wifimac.txt\"
+ endif
+ 
+ endif
+ 
+ ifeq ($(CONFIG_EXT_CLK), y)
+-EXTRA_CFLAGS += -DCONFIG_EXT_CLK
++ccflags-y += -DCONFIG_EXT_CLK
+ endif
+ 
+ ifeq ($(CONFIG_TRAFFIC_PROTECT), y)
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ endif
+ 
+ ifeq ($(CONFIG_LOAD_PHY_PARA_FROM_FILE), y)
+-EXTRA_CFLAGS += -DCONFIG_LOAD_PHY_PARA_FROM_FILE
+-#EXTRA_CFLAGS += -DREALTEK_CONFIG_PATH_WITH_IC_NAME_FOLDER
+-EXTRA_CFLAGS += -DREALTEK_CONFIG_PATH=\"/lib/firmware/\"
++ccflags-y += -DCONFIG_LOAD_PHY_PARA_FROM_FILE
++#ccflags-y += -DREALTEK_CONFIG_PATH_WITH_IC_NAME_FOLDER
++ccflags-y += -DREALTEK_CONFIG_PATH=\"/lib/firmware/\"
+ endif
+ 
+ ifeq ($(CONFIG_TXPWR_BY_RATE), n)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_BY_RATE=0
++ccflags-y += -DCONFIG_TXPWR_BY_RATE=0
+ else ifeq ($(CONFIG_TXPWR_BY_RATE), y)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_BY_RATE=1
++ccflags-y += -DCONFIG_TXPWR_BY_RATE=1
+ endif
+ ifeq ($(CONFIG_TXPWR_BY_RATE_EN), n)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_BY_RATE_EN=0
++ccflags-y += -DCONFIG_TXPWR_BY_RATE_EN=0
+ else ifeq ($(CONFIG_TXPWR_BY_RATE_EN), y)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_BY_RATE_EN=1
++ccflags-y += -DCONFIG_TXPWR_BY_RATE_EN=1
+ else ifeq ($(CONFIG_TXPWR_BY_RATE_EN), auto)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_BY_RATE_EN=2
++ccflags-y += -DCONFIG_TXPWR_BY_RATE_EN=2
+ endif
+ 
+ ifeq ($(CONFIG_TXPWR_LIMIT), n)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_LIMIT=0
++ccflags-y += -DCONFIG_TXPWR_LIMIT=0
+ else ifeq ($(CONFIG_TXPWR_LIMIT), y)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_LIMIT=1
++ccflags-y += -DCONFIG_TXPWR_LIMIT=1
+ endif
+ ifeq ($(CONFIG_TXPWR_LIMIT_EN), n)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_LIMIT_EN=0
++ccflags-y += -DCONFIG_TXPWR_LIMIT_EN=0
+ else ifeq ($(CONFIG_TXPWR_LIMIT_EN), y)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_LIMIT_EN=1
++ccflags-y += -DCONFIG_TXPWR_LIMIT_EN=1
+ else ifeq ($(CONFIG_TXPWR_LIMIT_EN), auto)
+-EXTRA_CFLAGS += -DCONFIG_TXPWR_LIMIT_EN=2
++ccflags-y += -DCONFIG_TXPWR_LIMIT_EN=2
+ endif
+ 
+ ifneq ($(CONFIG_RTW_CHPLAN), 0xFF)
+-EXTRA_CFLAGS += -DCONFIG_RTW_CHPLAN=$(CONFIG_RTW_CHPLAN)
++ccflags-y += -DCONFIG_RTW_CHPLAN=$(CONFIG_RTW_CHPLAN)
+ endif
+ 
+ ifeq ($(CONFIG_CALIBRATE_TX_POWER_BY_REGULATORY), y)
+-EXTRA_CFLAGS += -DCONFIG_CALIBRATE_TX_POWER_BY_REGULATORY
++ccflags-y += -DCONFIG_CALIBRATE_TX_POWER_BY_REGULATORY
+ endif
+ 
+ ifeq ($(CONFIG_CALIBRATE_TX_POWER_TO_MAX), y)
+-EXTRA_CFLAGS += -DCONFIG_CALIBRATE_TX_POWER_TO_MAX
++ccflags-y += -DCONFIG_CALIBRATE_TX_POWER_TO_MAX
+ endif
+ 
+ ifeq ($(CONFIG_RTW_ADAPTIVITY_EN), disable)
+-EXTRA_CFLAGS += -DCONFIG_RTW_ADAPTIVITY_EN=0
++ccflags-y += -DCONFIG_RTW_ADAPTIVITY_EN=0
+ else ifeq ($(CONFIG_RTW_ADAPTIVITY_EN), enable)
+-EXTRA_CFLAGS += -DCONFIG_RTW_ADAPTIVITY_EN=1
++ccflags-y += -DCONFIG_RTW_ADAPTIVITY_EN=1
+ endif
+ 
+ ifeq ($(CONFIG_RTW_ADAPTIVITY_MODE), normal)
+-EXTRA_CFLAGS += -DCONFIG_RTW_ADAPTIVITY_MODE=0
++ccflags-y += -DCONFIG_RTW_ADAPTIVITY_MODE=0
+ else ifeq ($(CONFIG_RTW_ADAPTIVITY_MODE), carrier_sense)
+-EXTRA_CFLAGS += -DCONFIG_RTW_ADAPTIVITY_MODE=1
++ccflags-y += -DCONFIG_RTW_ADAPTIVITY_MODE=1
+ endif
+ 
+ ifeq ($(CONFIG_SIGNAL_SCALE_MAPPING), y)
+-EXTRA_CFLAGS += -DCONFIG_SIGNAL_SCALE_MAPPING
++ccflags-y += -DCONFIG_SIGNAL_SCALE_MAPPING
+ endif
+ 
+ ifeq ($(CONFIG_80211W), y)
+-EXTRA_CFLAGS += -DCONFIG_IEEE80211W
++ccflags-y += -DCONFIG_IEEE80211W
+ endif
+ 
+ ifeq ($(CONFIG_WOWLAN), y)
+-EXTRA_CFLAGS += -DCONFIG_WOWLAN -DRTW_WAKEUP_EVENT=$(CONFIG_WAKEUP_TYPE)
+-EXTRA_CFLAGS += -DRTW_SUSPEND_TYPE=$(CONFIG_SUSPEND_TYPE)
++ccflags-y += -DCONFIG_WOWLAN -DRTW_WAKEUP_EVENT=$(CONFIG_WAKEUP_TYPE)
++ccflags-y += -DRTW_SUSPEND_TYPE=$(CONFIG_SUSPEND_TYPE)
+ ifeq ($(CONFIG_WOW_STA_MIX), y)
+-EXTRA_CFLAGS += -DRTW_WOW_STA_MIX
++ccflags-y += -DRTW_WOW_STA_MIX
+ endif
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_SDIO_PM_KEEP_POWER
++ccflags-y += -DCONFIG_RTW_SDIO_PM_KEEP_POWER
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_AP_WOWLAN), y)
+-EXTRA_CFLAGS += -DCONFIG_AP_WOWLAN
++ccflags-y += -DCONFIG_AP_WOWLAN
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_SDIO_PM_KEEP_POWER
++ccflags-y += -DCONFIG_RTW_SDIO_PM_KEEP_POWER
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_PNO_SUPPORT), y)
+-EXTRA_CFLAGS += -DCONFIG_PNO_SUPPORT
++ccflags-y += -DCONFIG_PNO_SUPPORT
+ ifeq ($(CONFIG_PNO_SET_DEBUG), y)
+-EXTRA_CFLAGS += -DCONFIG_PNO_SET_DEBUG
++ccflags-y += -DCONFIG_PNO_SET_DEBUG
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_GPIO_WAKEUP), y)
+-EXTRA_CFLAGS += -DCONFIG_GPIO_WAKEUP
++ccflags-y += -DCONFIG_GPIO_WAKEUP
+ ifeq ($(CONFIG_ONE_PIN_GPIO), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_ONE_PIN_GPIO
++ccflags-y += -DCONFIG_RTW_ONE_PIN_GPIO
+ endif
+ ifeq ($(CONFIG_HIGH_ACTIVE_DEV2HST), y)
+-EXTRA_CFLAGS += -DHIGH_ACTIVE_DEV2HST=1
++ccflags-y += -DHIGH_ACTIVE_DEV2HST=1
+ else
+-EXTRA_CFLAGS += -DHIGH_ACTIVE_DEV2HST=0
++ccflags-y += -DHIGH_ACTIVE_DEV2HST=0
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_HIGH_ACTIVE_HST2DEV), y)
+-EXTRA_CFLAGS += -DHIGH_ACTIVE_HST2DEV=1
++ccflags-y += -DHIGH_ACTIVE_HST2DEV=1
+ else
+-EXTRA_CFLAGS += -DHIGH_ACTIVE_HST2DEV=0
++ccflags-y += -DHIGH_ACTIVE_HST2DEV=0
+ endif
+ 
+ ifneq ($(CONFIG_WAKEUP_GPIO_IDX), default)
+-EXTRA_CFLAGS += -DWAKEUP_GPIO_IDX=$(CONFIG_WAKEUP_GPIO_IDX)
++ccflags-y += -DWAKEUP_GPIO_IDX=$(CONFIG_WAKEUP_GPIO_IDX)
+ endif
+ 
+ ifeq ($(CONFIG_RTW_SDIO_PM_KEEP_POWER), y)
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_SDIO_PM_KEEP_POWER
++ccflags-y += -DCONFIG_RTW_SDIO_PM_KEEP_POWER
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_REDUCE_TX_CPU_LOADING), y)
+-EXTRA_CFLAGS += -DCONFIG_REDUCE_TX_CPU_LOADING
++ccflags-y += -DCONFIG_REDUCE_TX_CPU_LOADING
+ endif
+ 
+ ifeq ($(CONFIG_BR_EXT), y)
+ BR_NAME = br0
+-EXTRA_CFLAGS += -DCONFIG_BR_EXT
+-EXTRA_CFLAGS += '-DCONFIG_BR_EXT_BRNAME="'$(BR_NAME)'"'
++ccflags-y += -DCONFIG_BR_EXT
++ccflags-y += '-DCONFIG_BR_EXT_BRNAME="'$(BR_NAME)'"'
+ endif
+ 
+ 
+ ifeq ($(CONFIG_TDLS), y)
+-EXTRA_CFLAGS += -DCONFIG_TDLS
++ccflags-y += -DCONFIG_TDLS
+ endif
+ 
+ ifeq ($(CONFIG_WIFI_MONITOR), y)
+-EXTRA_CFLAGS += -DCONFIG_WIFI_MONITOR
++ccflags-y += -DCONFIG_WIFI_MONITOR
+ endif
+ 
+ ifeq ($(CONFIG_MCC_MODE), y)
+-EXTRA_CFLAGS += -DCONFIG_MCC_MODE
++ccflags-y += -DCONFIG_MCC_MODE
+ endif
+ 
+ ifeq ($(CONFIG_RTW_NAPI), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_NAPI
++ccflags-y += -DCONFIG_RTW_NAPI
+ endif
+ 
+ ifeq ($(CONFIG_RTW_GRO), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_GRO
++ccflags-y += -DCONFIG_RTW_GRO
+ endif
+ 
+ ifeq ($(CONFIG_RTW_REPEATER_SON), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_REPEATER_SON
++ccflags-y += -DCONFIG_RTW_REPEATER_SON
+ endif
+ 
+ ifeq ($(CONFIG_RTW_IPCAM_APPLICATION), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_IPCAM_APPLICATION
++ccflags-y += -DCONFIG_RTW_IPCAM_APPLICATION
+ ifeq ($(CONFIG_WIFI_MONITOR), n)
+-EXTRA_CFLAGS += -DCONFIG_WIFI_MONITOR
++ccflags-y += -DCONFIG_WIFI_MONITOR
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_RTW_NETIF_SG), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_NETIF_SG
++ccflags-y += -DCONFIG_RTW_NETIF_SG
+ endif
+ 
+ ifeq ($(CONFIG_TX_CSUM_OFFLOAD), y)
+-EXTRA_CFLAGS += -DCONFIG_TX_CSUM_OFFLOAD
++ccflags-y += -DCONFIG_TX_CSUM_OFFLOAD
+ endif
+ 
+ ifeq ($(CONFIG_ICMP_VOQ), y)
+-EXTRA_CFLAGS += -DCONFIG_ICMP_VOQ
++ccflags-y += -DCONFIG_ICMP_VOQ
+ endif
+ 
+ ifeq ($(CONFIG_IP_R_MONITOR), y)
+-EXTRA_CFLAGS += -DCONFIG_IP_R_MONITOR
++ccflags-y += -DCONFIG_IP_R_MONITOR
+ endif
+ 
+ ifeq ($(CONFIG_RTW_WIFI_HAL), y)
+-#EXTRA_CFLAGS += -DCONFIG_RTW_WIFI_HAL_DEBUG
+-EXTRA_CFLAGS += -DCONFIG_RTW_WIFI_HAL
+-EXTRA_CFLAGS += -DCONFIG_RTW_CFGVEDNOR_LLSTATS
+-EXTRA_CFLAGS += -DCONFIG_RTW_CFGVENDOR_RANDOM_MAC_OUI
+-EXTRA_CFLAGS += -DCONFIG_RTW_CFGVEDNOR_RSSIMONITOR
+-EXTRA_CFLAGS += -DCONFIG_RTW_CFGVENDOR_WIFI_LOGGER
++#ccflags-y += -DCONFIG_RTW_WIFI_HAL_DEBUG
++ccflags-y += -DCONFIG_RTW_WIFI_HAL
++ccflags-y += -DCONFIG_RTW_CFGVEDNOR_LLSTATS
++ccflags-y += -DCONFIG_RTW_CFGVENDOR_RANDOM_MAC_OUI
++ccflags-y += -DCONFIG_RTW_CFGVEDNOR_RSSIMONITOR
++ccflags-y += -DCONFIG_RTW_CFGVENDOR_WIFI_LOGGER
+ endif
+ 
+ ifeq ($(CONFIG_MP_VHT_HW_TX_MODE), y)
+-EXTRA_CFLAGS += -DCONFIG_MP_VHT_HW_TX_MODE
++ccflags-y += -DCONFIG_MP_VHT_HW_TX_MODE
+ endif
+ 
+ ifeq ($(CONFIG_APPEND_VENDOR_IE_ENABLE), y)
+-EXTRA_CFLAGS += -DCONFIG_APPEND_VENDOR_IE_ENABLE
++ccflags-y += -DCONFIG_APPEND_VENDOR_IE_ENABLE
+ endif
+ 
+ ifeq ($(CONFIG_RTW_DEBUG), y)
+-EXTRA_CFLAGS += -DCONFIG_RTW_DEBUG
+-EXTRA_CFLAGS += -DRTW_LOG_LEVEL=$(CONFIG_RTW_LOG_LEVEL)
++ccflags-y += -DCONFIG_RTW_DEBUG
++ccflags-y += -DRTW_LOG_LEVEL=$(CONFIG_RTW_LOG_LEVEL)
+ endif
+ 
+-EXTRA_CFLAGS += -DDM_ODM_SUPPORT_TYPE=0x04
++ccflags-y += -DDM_ODM_SUPPORT_TYPE=0x04
+ 
+ ifeq ($(CONFIG_RTW_VIRTUAL_INTF), y)
+-EXTRA_CFLAGS += -DRTW_VIRTUAL_INTF=1
++ccflags-y += -DRTW_VIRTUAL_INTF=1
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_I386_PC), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ SUBARCH := $(shell uname -m | sed -e "s/i.86/i386/; s/ppc/powerpc/; s/armv.l/arm/; s/aarch64/arm64/; s/riscv.*/riscv/;")
+ ARCH ?= $(SUBARCH)
+ CROSS_COMPILE ?=
+@@ -669,8 +669,8 @@ STAGINGMODDIR := /lib/modules/$(KVER)/kernel/drivers/staging
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_RPI), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH ?= arm
+ CROSS_COMPILE ?=
+ KVER ?= $(shell uname -r)
+@@ -680,8 +680,8 @@ INSTALL_PREFIX :=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM64_RPI), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH ?= arm64
+ CROSS_COMPILE ?=
+ KVER ?= $(shell uname -r)
+@@ -691,8 +691,8 @@ INSTALL_PREFIX :=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_NV_NANO), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm64
+ KVER := $(shell uname -r)
+ KSRC := /lib/modules/$(KVER)/build
+@@ -702,8 +702,8 @@ STAGINGMODDIR := /lib/modules/$(KVER)/kernel/drivers/staging
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_ODROIDC2), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH ?= arm64
+ CROSS_COMPILE ?=
+ KVER ?= $(shell uname -r)
+@@ -713,8 +713,8 @@ INSTALL_PREFIX :=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_PPC), y)
+-EXTRA_CFLAGS += -DCONFIG_BIG_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_BIG_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ SUBARCH := $(shell uname -m | sed -e s/ppc/powerpc/)
+ ARCH ?= $(SUBARCH)
+ CROSS_COMPILE ?=
+@@ -725,16 +725,16 @@ INSTALL_PREFIX :=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_NV_TK1), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_NV_TK1
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_NV_TK1
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_P2P_IPS -DCONFIG_PLATFORM_ANDROID
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_P2P_IPS -DCONFIG_PLATFORM_ANDROID
+ # Enable this for Android 5.0
+-EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
+-EXTRA_CFLAGS += -DRTW_VENDOR_EXT_SUPPORT
+-EXTRA_CFLAGS += -DRTW_ENABLE_WIFI_CONTROL_FUNC
++ccflags-y += -DCONFIG_RADIO_WORK
++ccflags-y += -DRTW_VENDOR_EXT_SUPPORT
++ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+ ARCH ?= arm
+ 
+ CROSS_COMPILE := /mnt/newdisk/android_sdk/nvidia_tk1/android_L/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
+@@ -743,9 +743,9 @@ MODULE_NAME = wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_NV_TK1_UBUNTU), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_NV_TK1
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_PLATFORM_NV_TK1
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+ ARCH ?= arm
+ 
+@@ -757,7 +757,7 @@ INSTALL_PREFIX :=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ACTIONS_ATM702X), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_ACTIONS_ATM702X
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_ACTIONS_ATM702X
+ #ARCH := arm
+ ARCH := $(R_ARCH)
+ #CROSS_COMPILE := arm-none-linux-gnueabi-
+@@ -769,18 +769,18 @@ MODULE_NAME :=wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ACTIONS_ATM705X), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-#EXTRA_CFLAGS += -DRTW_ENABLE_WIFI_CONTROL_FUNC
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++#ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+ # default setting for Android 4.1, 4.2, 4.3, 4.4
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ACTIONS_ATM705X
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_PLATFORM_ACTIONS_ATM705X
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+ # Enable this for Android 5.0
+-EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
++ccflags-y += -DCONFIG_RADIO_WORK
+ 
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ _PLATFORM_FILES += platform/platform_arm_act_sdio.o
+ endif
+ 
+@@ -790,20 +790,20 @@ KSRC := /home/android_sdk/Action-semi/705a_android_L/android/kernel
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_SUN50IW1P1), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUN50IW1P1
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_ARM_SUN50IW1P1
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_RESUME_IN_WORKQUEUE
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_RESUME_IN_WORKQUEUE
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ 
+ # Enable this for Android 5.0
+-EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
++ccflags-y += -DCONFIG_RADIO_WORK
+ 
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ _PLATFORM_FILES += platform/platform_ARM_SUNxI_usb.o
+ endif
+ ifeq ($(CONFIG_SDIO_HCI), y)
+@@ -817,14 +817,14 @@ KSRC :=/home/android_sdk/Allwinner/a64/android-51/lichee/linux-3.10/
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_TI_AM3517), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_SHUTTLE
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_SHUTTLE
+ CROSS_COMPILE := arm-eabi-
+ KSRC := $(shell pwd)/../../../Android/kernel
+ ARCH := arm
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MSTAR_TITANIA12), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_MSTAR -DCONFIG_PLATFORM_MSTAR_TITANIA12
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_MSTAR -DCONFIG_PLATFORM_MSTAR_TITANIA12
+ ARCH:=mips
+ CROSS_COMPILE:= /usr/src/Mstar_kernel/mips-4.3/bin/mips-linux-gnu-
+ KVER:= 2.6.28.9
+@@ -832,13 +832,13 @@ KSRC:= /usr/src/Mstar_kernel/2.6.28.9/
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MSTAR), y)
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_MSTAR
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_MSTAR_HIGH
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_MSTAR
++ccflags-y += -DCONFIG_PLATFORM_MSTAR_HIGH
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX -DCONFIG_FIX_NR_BULKIN_BUFFER
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX -DCONFIG_FIX_NR_BULKIN_BUFFER
+ endif
+ ARCH:=arm
+ CROSS_COMPILE:= /usr/src/bin/arm-none-linux-gnueabi-
+@@ -849,18 +849,18 @@ endif
+ ifeq ($(CONFIG_PLATFORM_ANDROID_ARM64), y)
+ # For this to work, change the "modules:" section is also needed, in order to build with CLANG.
+ # "$(MAKE) ARCH=$(ARCH) SUBARCH=$(ARCH) REAL_CC=${CC_DIR}/clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=$(CROSS_COMPILE) -C $(KSRC) M=$(shell pwd) O="$(KBUILD_OUTPUT)" modules"
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -fno-pic
+-EXTRA_CFLAGS += -DRTW_ENABLE_WIFI_CONTROL_FUNC -DCONFIG_RADIO_WORK
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -fno-pic
++ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC -DCONFIG_RADIO_WORK
+ #Enable this to have two interfaces:
+-#EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_P2P_IPS
++#ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_P2P_IPS
+ # A special rule for cfg80211_connect_bss() to receive all 10 arguments in an Android build
+-EXTRA_CFLAGS += -DCONFIG_CFG80211_CONNECT_BSS_ANDROID
++ccflags-y += -DCONFIG_CFG80211_CONNECT_BSS_ANDROID
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ANDROID_X86), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ SUBARCH := $(shell uname -m | sed -e s/i.86/i386/)
+ ARCH := $(SUBARCH)
+ CROSS_COMPILE := /media/DATA-2/android-x86/ics-x86_20120130/prebuilt/linux-x86/toolchain/i686-unknown-linux-gnu-4.2.1/bin/i686-unknown-linux-gnu-
+@@ -869,20 +869,20 @@ MODULE_NAME :=wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ANDROID_INTEL_X86), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ANDROID_INTEL_X86
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_SKIP_SIGNAL_SCALE_MAPPING
++ccflags-y += -DCONFIG_PLATFORM_ANDROID_INTEL_X86
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_SKIP_SIGNAL_SCALE_MAPPING
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_RESUME_IN_WORKQUEUE
++ccflags-y += -DCONFIG_RESUME_IN_WORKQUEUE
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_JB_X86), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ SUBARCH := $(shell uname -m | sed -e s/i.86/i386/)
+ ARCH := $(SUBARCH)
+ CROSS_COMPILE := /home/android_sdk/android-x86_JB/prebuilts/gcc/linux-x86/x86/i686-linux-android-4.7/bin/i686-linux-android-
+@@ -891,7 +891,7 @@ MODULE_NAME :=wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_PXA2XX), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ARCH := arm
+ CROSS_COMPILE := arm-none-linux-gnueabi-
+ KVER  := 2.6.34.1
+@@ -899,7 +899,7 @@ KSRC ?= /usr/src/linux-2.6.34.1
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_S3C2K4), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ARCH := arm
+ CROSS_COMPILE := arm-linux-
+ KVER  := 2.6.24.7_$(ARCH)
+@@ -907,7 +907,7 @@ KSRC := /usr/src/kernels/linux-$(KVER)
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_S3C6K4), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ARCH := arm
+ CROSS_COMPILE := arm-none-linux-gnueabi-
+ KVER  := 2.6.34.1
+@@ -915,7 +915,7 @@ KSRC ?= /usr/src/linux-2.6.34.1
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_RTD2880B), y)
+-EXTRA_CFLAGS += -DCONFIG_BIG_ENDIAN -DCONFIG_PLATFORM_RTD2880B
++ccflags-y += -DCONFIG_BIG_ENDIAN -DCONFIG_PLATFORM_RTD2880B
+ ARCH:=
+ CROSS_COMPILE:=
+ KVER:=
+@@ -923,7 +923,7 @@ KSRC:=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MIPS_RMI), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ARCH:=mips
+ CROSS_COMPILE:=mipsisa32r2-uclibc-
+ KVER:=
+@@ -931,7 +931,7 @@ KSRC:= /root/work/kernel_realtek
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MIPS_PLM), y)
+-EXTRA_CFLAGS += -DCONFIG_BIG_ENDIAN
++ccflags-y += -DCONFIG_BIG_ENDIAN
+ ARCH:=mips
+ CROSS_COMPILE:=mipsisa32r2-uclibc-
+ KVER:=
+@@ -939,7 +939,7 @@ KSRC:= /root/work/kernel_realtek
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MSTAR389), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_MSTAR389
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_MSTAR389
+ ARCH:=mips
+ CROSS_COMPILE:= mips-linux-gnu-
+ KVER:= 2.6.28.10
+@@ -947,7 +947,7 @@ KSRC:= /home/mstar/mstar_linux/2.6.28.9/
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MIPS_AR9132), y)
+-EXTRA_CFLAGS += -DCONFIG_BIG_ENDIAN
++ccflags-y += -DCONFIG_BIG_ENDIAN
+ ARCH := mips
+ CROSS_COMPILE := mips-openwrt-linux-
+ KSRC := /home/alex/test_openwrt/tmp/linux-2.6.30.9
+@@ -955,7 +955,7 @@ endif
+ 
+ # This is how I built for openwrt Neo2 platform. --Ben
+ ifeq ($(CONFIG_PLATFORM_OPENWRT_NEO2), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ARCH := arm64
+ CROSS_COMPILE := aarch64-openwrt-linux-
+ #export PATH=$PATH:/home/greearb/git/openwrt-neo2-dev/staging_dir/toolchain-aarch64_cortex-a53_gcc-7.3.0_musl/bin/
+@@ -964,7 +964,7 @@ KSRC := /home/greearb/git/openwrt-neo2-dev/build_dir/target-aarch64_cortex-a53_m
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_DMP_PHILIPS), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DRTK_DMP_PLATFORM
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DRTK_DMP_PLATFORM
+ ARCH := mips
+ #CROSS_COMPILE:=/usr/local/msdk-4.3.6-mips-EL-2.6.12.6-0.9.30.3/bin/mipsel-linux-
+ CROSS_COMPILE:=/usr/local/toolchain_mipsel/bin/mipsel-linux-
+@@ -972,8 +972,8 @@ KSRC ?=/usr/local/Jupiter/linux-2.6.12
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_RTK_DMP), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DRTK_DMP_PLATFORM  -DCONFIG_WIRELESS_EXT
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DRTK_DMP_PLATFORM  -DCONFIG_WIRELESS_EXT
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ ifeq ($(CONFIG_USB_HCI), y)
+ _PLATFORM_FILES += platform/platform_RTK_DMP_usb.o
+ endif
+@@ -984,7 +984,7 @@ KSRC ?= /usr/src/DMP_Kernel/jupiter/linux-2.6.12
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MT53XX), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_MT53XX
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_MT53XX
+ ARCH:= arm
+ CROSS_COMPILE:= arm11_mtk_le-
+ KVER:= 2.6.27
+@@ -992,7 +992,7 @@ KSRC?= /proj/mtk00802/BD_Compare/BDP/Dev/BDP_V301/BDP_Linux/linux-2.6.27
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_MX51_241H), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_WISTRON_PLATFORM
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_WISTRON_PLATFORM
+ ARCH := arm
+ CROSS_COMPILE := /opt/freescale/usr/local/gcc-4.1.2-glibc-2.5-nptl-3/arm-none-linux-gnueabi/bin/arm-none-linux-gnueabi-
+ KVER  := 2.6.31
+@@ -1000,8 +1000,8 @@ KSRC ?= /lib/modules/2.6.31-770-g0e46b52/source
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_FS_MX61), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE ?=
+ KVER ?= $(shell uname -r)
+@@ -1011,7 +1011,7 @@ INSTALL_PREFIX :=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ACTIONS_ATJ227X), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ACTIONS_ATJ227X
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ACTIONS_ATJ227X
+ ARCH := mips
+ CROSS_COMPILE := /home/cnsd4/project/actions/tools-2.6.27/bin/mipsel-linux-gnu-
+ KVER  := 2.6.27
+@@ -1019,9 +1019,9 @@ KSRC := /home/cnsd4/project/actions/linux-2.6.27.28
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_TI_DM365), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_TI_DM365
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_RX
+-EXTRA_CFLAGS += -DCONFIG_SINGLE_XMIT_BUF -DCONFIG_SINGLE_RECV_BUF
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_TI_DM365
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_RX
++ccflags-y += -DCONFIG_SINGLE_XMIT_BUF -DCONFIG_SINGLE_RECV_BUF
+ ARCH := arm
+ #CROSS_COMPILE := /home/cnsd4/Appro/mv_pro_5.0/montavista/pro/devkit/arm/v5t_le/bin/arm_v5t_le-
+ #KSRC := /home/cnsd4/Appro/mv_pro_5.0/montavista/pro/devkit/lsp/ti-davinci/linux-dm365
+@@ -1032,7 +1032,7 @@ KVER  := 2.6.18
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MOZART), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_MOZART
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_MOZART
+ ARCH := arm
+ CROSS_COMPILE := /home/vivotek/lsp/mozart3v2/Mozart3e_Toolchain/build_arm_nofpu/usr/bin/arm-linux-
+ KVER  := $(shell uname -r)
+@@ -1041,11 +1041,11 @@ KERNELOUTPUT := /home/pink/sample/ODM/IP8136W-VINT/tmp/kernel
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_TEGRA3_CARDHU), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/nvidia/tegra-16r3-partner-android-4.1_20120723/prebuilt/linux-x86/toolchain/arm-eabi-4.4.3/bin/arm-eabi-
+ KSRC := /home/android_sdk/nvidia/tegra-16r3-partner-android-4.1_20120723/out/target/product/cardhu/obj/KERNEL
+@@ -1053,11 +1053,11 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_TEGRA4_DALMORE), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/nvidia/tegra-17r9-partner-android-4.2-dalmore_20130131/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi-
+ KSRC := /home/android_sdk/nvidia/tegra-17r9-partner-android-4.2-dalmore_20130131/out/target/product/dalmore/obj/KERNEL
+@@ -1065,7 +1065,7 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_TCC8900), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/Telechips/SDK_2304_20110613/prebuilt/linux-x86/toolchain/arm-eabi-4.4.3/bin/arm-eabi-
+ KSRC := /home/android_sdk/Telechips/SDK_2304_20110613/kernel
+@@ -1073,7 +1073,7 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_TCC8920), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/Telechips/v12.06_r1-tcc-android-4.0.4/prebuilt/linux-x86/toolchain/arm-eabi-4.4.3/bin/arm-eabi-
+ KSRC := /home/android_sdk/Telechips/v12.06_r1-tcc-android-4.0.4/kernel
+@@ -1081,10 +1081,10 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_TCC8920_JB42), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/Telechips/v13.03_r1-tcc-android-4.2.2_ds_patched/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi-
+ KSRC := /home/android_sdk/Telechips/v13.03_r1-tcc-android-4.2.2_ds_patched/kernel
+@@ -1092,7 +1092,7 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_RK2818), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_ROCKCHIPS
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_ROCKCHIPS
+ ARCH := arm
+ CROSS_COMPILE := /usr/src/release_fae_version/toolchain/arm-eabi-4.4.0/bin/arm-eabi-
+ KSRC := /usr/src/release_fae_version/kernel25_A7_281x
+@@ -1100,13 +1100,13 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_RK3188), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_ROCKCHIPS
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_ROCKCHIPS
+ # default setting for Android 4.1, 4.2, 4.3, 4.4
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
+ # default setting for Power control
+-EXTRA_CFLAGS += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+-EXTRA_CFLAGS += -DRTW_SUPPORT_PLATFORM_SHUTDOWN
++ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
++ccflags-y += -DRTW_SUPPORT_PLATFORM_SHUTDOWN
+ # default setting for Special function
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/Rockchip/Rk3188/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi-
+@@ -1115,15 +1115,15 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_RK3066), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_RK3066
+-EXTRA_CFLAGS += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211
++ccflags-y += -DCONFIG_PLATFORM_ARM_RK3066
++ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DRTW_SUPPORT_PLATFORM_SHUTDOWN
++ccflags-y += -DRTW_SUPPORT_PLATFORM_SHUTDOWN
+ endif
+-EXTRA_CFLAGS += -fno-pic
++ccflags-y += -fno-pic
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/Rockchip/rk3066_20130607/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.6/bin/arm-linux-androideabi-
+ #CROSS_COMPILE := /home/android_sdk/Rockchip/Rk3066sdk/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.6/bin/arm-linux-androideabi-
+@@ -1132,7 +1132,7 @@ MODULE_NAME :=wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_URBETTER), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN #-DCONFIG_MINIMAL_MEMORY_USAGE
++ccflags-y += -DCONFIG_LITTLE_ENDIAN #-DCONFIG_MINIMAL_MEMORY_USAGE
+ ARCH := arm
+ CROSS_COMPILE := /media/DATA-1/urbetter/arm-2009q3/bin/arm-none-linux-gnueabi-
+ KSRC := /media/DATA-1/urbetter/ics-urbetter/kernel
+@@ -1140,7 +1140,7 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_TI_PANDA), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN #-DCONFIG_MINIMAL_MEMORY_USAGE
++ccflags-y += -DCONFIG_LITTLE_ENDIAN #-DCONFIG_MINIMAL_MEMORY_USAGE
+ ARCH := arm
+ #CROSS_COMPILE := /media/DATA-1/aosp/ics-aosp_20111227/prebuilt/linux-x86/toolchain/arm-eabi-4.4.3/bin/arm-eabi-
+ #KSRC := /media/DATA-1/aosp/android-omap-panda-3.0_20120104
+@@ -1150,14 +1150,14 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MIPS_JZ4760), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_MINIMAL_MEMORY_USAGE
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_MINIMAL_MEMORY_USAGE
+ ARCH ?= mips
+ CROSS_COMPILE ?= /mnt/sdb5/Ingenic/Umido/mips-4.3/bin/mips-linux-gnu-
+ KSRC ?= /mnt/sdb5/Ingenic/Umido/kernel
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_SZEBOOK), y)
+-EXTRA_CFLAGS += -DCONFIG_BIG_ENDIAN
++ccflags-y += -DCONFIG_BIG_ENDIAN
+ ARCH:=arm
+ CROSS_COMPILE:=/opt/crosstool2/bin/armeb-unknown-linux-gnueabi-
+ KVER:= 2.6.31.6
+@@ -1165,20 +1165,20 @@ KSRC:= ../code/linux-2.6.31.6-2020/
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_SUNxI), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUNxI
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_ARM_SUNxI
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ _PLATFORM_FILES += platform/platform_ARM_SUNxI_usb.o
+ endif
+ ifeq ($(CONFIG_SDIO_HCI), y)
+ # default setting for A10-EVB mmc0
+-#EXTRA_CFLAGS += -DCONFIG_WITS_EVB_V13
++#ccflags-y += -DCONFIG_WITS_EVB_V13
+ _PLATFORM_FILES += platform/platform_ARM_SUNxI_sdio.o
+ endif
+ 
+@@ -1191,22 +1191,22 @@ KSRC=/home/android_sdk/Allwinner/a10/android-jb42/lichee-jb42/linux-3.0
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_SUN6I), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUN6I
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_ARM_SUN6I
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2, 4.3, 4.4
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS +=  -DCONFIG_QOS_OPTIMIZATION
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y +=  -DCONFIG_QOS_OPTIMIZATION
+ 
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ _PLATFORM_FILES += platform/platform_ARM_SUNxI_usb.o
+ endif
+ ifeq ($(CONFIG_SDIO_HCI), y)
+ # default setting for A31-EVB mmc0
+-EXTRA_CFLAGS += -DCONFIG_A31_EVB
++ccflags-y += -DCONFIG_A31_EVB
+ _PLATFORM_FILES += platform/platform_ARM_SUNnI_sdio.o
+ endif
+ 
+@@ -1223,17 +1223,17 @@ KSRC :=/home/android_sdk/Allwinner/a31/kitkat-a3x_v4.5/lichee/linux-3.3
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_SUN7I), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUN7I
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_ARM_SUN7I
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2, 4.3, 4.4
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS +=  -DCONFIG_QOS_OPTIMIZATION
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y +=  -DCONFIG_QOS_OPTIMIZATION
+ 
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ _PLATFORM_FILES += platform/platform_ARM_SUNxI_usb.o
+ endif
+ ifeq ($(CONFIG_SDIO_HCI), y)
+@@ -1253,17 +1253,17 @@ KSRC := /home/android_sdk/Allwinner/a20/kitkat-a20_v4.4/lichee/linux-3.4
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_SUN8I_W3P1), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUN8I
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUN8I_W3P1
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_ARM_SUN8I
++ccflags-y += -DCONFIG_PLATFORM_ARM_SUN8I_W3P1
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ _PLATFORM_FILES += platform/platform_ARM_SUNxI_usb.o
+ endif
+ ifeq ($(CONFIG_SDIO_HCI), y)
+@@ -1280,20 +1280,20 @@ KSRC :=/home/android_sdk/Allwinner/a23/android-kk44/lichee/linux-3.4
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_SUN8I_W5P1), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUN8I
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUN8I_W5P1
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_ARM_SUN8I
++ccflags-y += -DCONFIG_PLATFORM_ARM_SUN8I_W5P1
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+ # Enable this for Android 5.0
+-EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
++ccflags-y += -DCONFIG_RADIO_WORK
+ 
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ _PLATFORM_FILES += platform/platform_ARM_SUNxI_usb.o
+ endif
+ ifeq ($(CONFIG_SDIO_HCI), y)
+@@ -1307,8 +1307,8 @@ KSRC :=/home/android_sdk/Allwinner/a33/android-L/lichee/linux-3.4
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ACTIONS_ATV5201), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ACTIONS_ATV5201
+-EXTRA_CFLAGS += -DCONFIG_SDIO_DISABLE_RXFIFO_POLLING_LOOP
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ACTIONS_ATV5201
++ccflags-y += -DCONFIG_SDIO_DISABLE_RXFIFO_POLLING_LOOP
+ ARCH := mips
+ CROSS_COMPILE := mipsel-linux-gnu-
+ KVER  := $(KERNEL_VER)
+@@ -1316,29 +1316,29 @@ KSRC:= $(CFGDIR)/../../kernel/linux-$(KERNEL_VER)
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_RTD299X), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ifeq ($(CONFIG_ANDROID), y)
+ # Enable this for Android 5.0
+-EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
++ccflags-y += -DCONFIG_RADIO_WORK
+ endif
+ #ARCH, CROSS_COMPILE, KSRC,and  MODDESTDIR are provided by external makefile
+ INSTALL_PREFIX :=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_RTD299X_LG), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DRTW_P2P_GROUP_INTERFACE=1
+-EXTRA_CFLAGS += -DCONFIG_IFACE_NUMBER=3
+-#EXTRA_CFLAGS += -DCONFIG_FIX_HWPORT
+-EXTRA_CFLAGS += -DLGE_PRIVATE
+-EXTRA_CFLAGS += -DPURE_SUPPLICANT
+-EXTRA_CFLAGS += -DCONFIG_CUSTOMIZED_COUNTRY_CHPLAN_MAP -DCONFIG_RTW_IOCTL_SET_COUNTRY
+-EXTRA_CFLAGS += -DDBG_RX_DFRAME_RAW_DATA
+-EXTRA_CFLAGS += -DRTW_REDUCE_SCAN_SWITCH_CH_TIME
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DRTW_P2P_GROUP_INTERFACE=1
++ccflags-y += -DCONFIG_IFACE_NUMBER=3
++#ccflags-y += -DCONFIG_FIX_HWPORT
++ccflags-y += -DLGE_PRIVATE
++ccflags-y += -DPURE_SUPPLICANT
++ccflags-y += -DCONFIG_CUSTOMIZED_COUNTRY_CHPLAN_MAP -DCONFIG_RTW_IOCTL_SET_COUNTRY
++ccflags-y += -DDBG_RX_DFRAME_RAW_DATA
++ccflags-y += -DRTW_REDUCE_SCAN_SWITCH_CH_TIME
+ ARCH ?= arm
+ KVER ?=
+ 
+@@ -1354,11 +1354,11 @@ INSTALL_PREFIX ?=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_HISILICON), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_HISILICON
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_HISILICON
+ ifeq ($(SUPPORT_CONCURRENT),y)
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_CONCURRENT_MODE
+ endif
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ ifeq ($(CROSS_COMPILE),)
+        CROSS_COMPILE = arm-hisiv200-linux-
+@@ -1370,23 +1370,23 @@ endif
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_HISILICON_HI3798), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_HISILICON
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_HISILICON_HI3798
+-#EXTRA_CFLAGS += -DCONFIG_PLATFORM_HISILICON_HI3798_MV200_HDMI_DONGLE
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_HISILICON
++ccflags-y += -DCONFIG_PLATFORM_HISILICON_HI3798
++#ccflags-y += -DCONFIG_PLATFORM_HISILICON_HI3798_MV200_HDMI_DONGLE
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211
+-EXTRA_CFLAGS += -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211
++ccflags-y += -DRTW_USE_CFG80211_STA_EVENT
+ # default setting for Android 5.x and later
+-#EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
++#ccflags-y += -DCONFIG_RADIO_WORK
+ 
+ # If system could power on and recognize Wi-Fi SDIO automatically,
+ # platfrom operations are not necessary.
+ #ifeq ($(CONFIG_SDIO_HCI), y)
+-#EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++#ccflags-y += -DCONFIG_PLATFORM_OPS
+ #_PLATFORM_FILES += platform/platform_hisilicon_hi3798_sdio.o
+-#EXTRA_CFLAGS += -DCONFIG_HISI_SDIO_ID=1
++#ccflags-y += -DCONFIG_HISI_SDIO_ID=1
+ #endif
+ 
+ ARCH ?= arm
+@@ -1400,35 +1400,35 @@ endif
+ # Platform setting
+ ifeq ($(CONFIG_PLATFORM_ARM_SPREADTRUM_6820), y)
+ ifeq ($(CONFIG_ANDROID_2X), y)
+-EXTRA_CFLAGS += -DANDROID_2X
++ccflags-y += -DANDROID_2X
+ endif
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_SPRD
+-EXTRA_CFLAGS += -DPLATFORM_SPREADTRUM_6820
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_SPRD
++ccflags-y += -DPLATFORM_SPREADTRUM_6820
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ _PLATFORM_FILES += platform/platform_sprd_sdio.o
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_SPREADTRUM_8810), y)
+ ifeq ($(CONFIG_ANDROID_2X), y)
+-EXTRA_CFLAGS += -DANDROID_2X
++ccflags-y += -DANDROID_2X
+ endif
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_SPRD
+-EXTRA_CFLAGS += -DPLATFORM_SPREADTRUM_8810
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_SPRD
++ccflags-y += -DPLATFORM_SPREADTRUM_8810
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ _PLATFORM_FILES += platform/platform_sprd_sdio.o
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_WMT), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ ifeq ($(CONFIG_SDIO_HCI), y)
+ _PLATFORM_FILES += platform/platform_ARM_WMT_sdio.o
+ endif
+@@ -1439,18 +1439,18 @@ MODULE_NAME :=8189es_kk
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_RTK119X), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-#EXTRA_CFLAGS += -DCONFIG_PLATFORM_ARM_SUN7I
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++#ccflags-y += -DCONFIG_PLATFORM_ARM_SUN7I
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-#EXTRA_CFLAGS +=  -DCONFIG_QOS_OPTIMIZATION
+-EXTRA_CFLAGS += -DCONFIG_QOS_OPTIMIZATION
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++#ccflags-y +=  -DCONFIG_QOS_OPTIMIZATION
++ccflags-y += -DCONFIG_QOS_OPTIMIZATION
+ 
+-#EXTRA_CFLAGS += -DCONFIG_#PLATFORM_OPS
++#ccflags-y += -DCONFIG_#PLATFORM_OPS
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ #_PLATFORM_FILES += platform/platform_ARM_SUNxI_usb.o
+ endif
+ ifeq ($(CONFIG_SDIO_HCI), y)
+@@ -1470,15 +1470,15 @@ MODULE_NAME := 8192eu
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_RTK119X_AM), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_RTK119X_AM
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE -DCONFIG_FULL_CH_IN_P2P_HANDSHAKE
+-EXTRA_CFLAGS += -DCONFIG_IFACE_NUMBER=3
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_PLATFORM_RTK119X_AM
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_CONCURRENT_MODE -DCONFIG_FULL_CH_IN_P2P_HANDSHAKE
++ccflags-y += -DCONFIG_IFACE_NUMBER=3
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ endif
+ 
+ ARCH := arm
+@@ -1490,28 +1490,28 @@ CROSS_COMPILE :=
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_RTK129X), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DRTK_129X_PLATFORM
+-EXTRA_CFLAGS += -DCONFIG_TRAFFIC_PROTECT
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DRTK_129X_PLATFORM
++ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-#EXTRA_CFLAGS += -DCONFIG_P2P_IPS -DCONFIG_QOS_OPTIMIZATION
+-EXTRA_CFLAGS += -DCONFIG_QOS_OPTIMIZATION
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++#ccflags-y += -DCONFIG_P2P_IPS -DCONFIG_QOS_OPTIMIZATION
++ccflags-y += -DCONFIG_QOS_OPTIMIZATION
+ # Enable this for Android 5.0
+-EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
++ccflags-y += -DCONFIG_RADIO_WORK
+ ifeq ($(CONFIG_RTL8821C)$(CONFIG_SDIO_HCI),yy)
+-EXTRA_CFLAGS += -DCONFIG_WAKEUP_GPIO_INPUT_MODE
+-EXTRA_CFLAGS += -DCONFIG_BT_WAKE_HST_OPEN_DRAIN
++ccflags-y += -DCONFIG_WAKEUP_GPIO_INPUT_MODE
++ccflags-y += -DCONFIG_BT_WAKE_HST_OPEN_DRAIN
+ endif
+-EXTRA_CFLAGS += -Wno-error=date-time
++ccflags-y += -Wno-error=date-time
+ # default setting for Android 7.0
+ ifeq ($(RTK_ANDROID_VERSION), nougat)
+-EXTRA_CFLAGS += -DRTW_P2P_GROUP_INTERFACE=1
++ccflags-y += -DRTW_P2P_GROUP_INTERFACE=1
+ endif
+-#EXTRA_CFLAGS += -DCONFIG_#PLATFORM_OPS
++#ccflags-y += -DCONFIG_#PLATFORM_OPS
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ endif
+ 
+ ARCH := arm64
+@@ -1526,12 +1526,12 @@ KSRC := /home/android_sdk/DHC/trunk-6.0.0_r1-QA160627/linux-kernel
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_RTK390X), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_RTK390X
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_RTW_NETIF_SG
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_PLATFORM_RTK390X
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_RTW_NETIF_SG
+ ifeq ($(CONFIG_USB_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ endif
+ 
+ ARCH:=rlx
+@@ -1542,12 +1542,12 @@ KSRC:= /home/realtek/share/Develop/IPCAM_SDK/RealSil/rts3901_sdk_v1.2_vanilla/li
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_NOVATEK_NT72668), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_NOVATEK_NT72668
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_RX
+-EXTRA_CFLAGS += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
++ccflags-y += -DCONFIG_PLATFORM_NOVATEK_NT72668
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_RX
++ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+ ARCH ?= arm
+ CROSS_COMPILE := arm-linux-gnueabihf-
+ KVER := 3.8.0
+@@ -1556,10 +1556,10 @@ KSRC := /Custom/Novatek/TCL/linux-3.8_header
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_TCC8930_JB42), y)
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/Telechips/v13.05_r1-tcc-android-4.2.2_tcc893x-evm_build/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi-
+ KSRC := /home/android_sdk/Telechips/v13.05_r1-tcc-android-4.2.2_tcc893x-evm_build/kernel
+@@ -1567,7 +1567,7 @@ MODULE_NAME := wlan
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_RTL8197D), y)
+-EXTRA_CFLAGS += -DCONFIG_BIG_ENDIAN -DCONFIG_PLATFORM_RTL8197D
++ccflags-y += -DCONFIG_BIG_ENDIAN -DCONFIG_PLATFORM_RTL8197D
+ export DIR_LINUX=$(shell pwd)/../SDK/rlxlinux-sdk321-v50/linux-2.6.30
+ ARCH ?= rlx
+ CROSS_COMPILE:= $(DIR_LINUX)/../toolchain/rsdk-1.5.5-5281-EB-2.6.30-0.9.30.3-110714/bin/rsdk-linux-
+@@ -1575,17 +1575,17 @@ KSRC := $(DIR_LINUX)
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_AML_S905), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_AML_S905
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN -fno-pic
++ccflags-y += -DCONFIG_PLATFORM_AML_S905
++ccflags-y += -DCONFIG_LITTLE_ENDIAN -fno-pic
+ # default setting for Android
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211
+-EXTRA_CFLAGS += -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211
++ccflags-y += -DRTW_USE_CFG80211_STA_EVENT
+ # default setting for Android 5.x and later
+-EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
++ccflags-y += -DCONFIG_RADIO_WORK
+ 
+ ifeq ($(CONFIG_SDIO_HCI), y)
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++ccflags-y += -DCONFIG_PLATFORM_OPS
+ _PLATFORM_FILES += platform/platform_aml_s905_sdio.o
+ endif
+ 
+@@ -1599,19 +1599,19 @@ endif
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ZTE_ZX296716), y)
+-EXTRA_CFLAGS += -Wno-error=date-time
+-EXTRA_CFLAGS += -DCONFIG_PLATFORM_ZTE_ZX296716
+-EXTRA_CFLAGS += -DCONFIG_LITTLE_ENDIAN
++ccflags-y += -Wno-error=date-time
++ccflags-y += -DCONFIG_PLATFORM_ZTE_ZX296716
++ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android
+-EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE
+-EXTRA_CFLAGS += -DCONFIG_IOCTL_CFG80211
+-EXTRA_CFLAGS += -DRTW_USE_CFG80211_STA_EVENT
++ccflags-y += -DCONFIG_CONCURRENT_MODE
++ccflags-y += -DCONFIG_IOCTL_CFG80211
++ccflags-y += -DRTW_USE_CFG80211_STA_EVENT
+ # default setting for Android 5.x and later
+-#EXTRA_CFLAGS += -DCONFIG_RADIO_WORK
++#ccflags-y += -DCONFIG_RADIO_WORK
+ 
+ ifeq ($(CONFIG_SDIO_HCI), y)
+ # mark this temporarily
+-#EXTRA_CFLAGS += -DCONFIG_PLATFORM_OPS
++#ccflags-y += -DCONFIG_PLATFORM_OPS
+ #_PLATFORM_FILES += platform/platform_zte_zx296716_sdio.o
+ endif
+ 
+@@ -1621,11 +1621,11 @@ KSRC ?=
+ endif
+ 
+ ifeq ($(ARCH), i386)
+-EXTRA_CFLAGS += -mhard-float
+-EXTRA_CFLAGS += -DMARK_KERNEL_PFU
++ccflags-y += -mhard-float
++ccflags-y += -DMARK_KERNEL_PFU
+ else ifeq ($(ARCH), x86_64)
+-EXTRA_CFLAGS += -mhard-float
+-EXTRA_CFLAGS += -DMARK_KERNEL_PFU
++ccflags-y += -mhard-float
++ccflags-y += -DMARK_KERNEL_PFU
+ endif
+ 
+ ########### CUSTOMER ################################
+@@ -1634,7 +1634,7 @@ CONFIG_CUSTOMER_HUAWEI = y
+ endif
+ 
+ ifeq ($(CONFIG_CUSTOMER_HUAWEI), y)
+-EXTRA_CFLAGS += -DCONFIG_HUAWEI_PROC
++ccflags-y += -DCONFIG_HUAWEI_PROC
+ endif
+ 
+ ifeq ($(CONFIG_MULTIDRV), y)
+@@ -1660,6 +1660,54 @@ endif
+ 
+ ifneq ($(KERNELRELEASE),)
+ 
++########### kernel API probes (7.x) ########################
++# Linux 7.x keeps changing cfg80211 and netdev interfaces (7.1: key/station
++# ops take a wireless_dev; 7.2: remain_on_channel rx_addr; 7.3: cfg80211
++# hands out ROC/mgmt_tx cookies; 7.4: nl80211_key_type, no ndo_do_ioctl).
++# Probe the target kernel's own headers instead of guessing the release
++# each change landed in.
++#   rtw_khdr,<hdr>                  path of include/<hdr>, empty if missing
++#   rtw_kdecl,<hdr>,<start>,<text>  y if the declaration starting at the line
++#                                   matching awk regex <start> contains <text>
++#                                   before its ';', n if not, empty if absent
++rtw_khdr = $(firstword $(wildcard $(srctree)/include/$(1) $(KSRC)/include/$(1)))
++rtw_kdecl = $(if $(call rtw_khdr,$(1)),$(shell awk -v s='$(2)' -v t='$(3)' \
++	'$$0 ~ s { f = 1 } f { d = d $$0; if (index($$0, ";")) { print (index(d, t) ? "y" : "n"); exit } }' \
++	$(call rtw_khdr,$(1))))
++
++ifeq ($(call rtw_khdr,net/cfg80211.h),)
++$(warning rtl8812au: net/cfg80211.h not found in $(srctree) or $(KSRC), assuming the pre-7.1 cfg80211 API)
++endif
++ifeq ($(call rtw_kdecl,net/cfg80211.h,[(][*]add_key[)],struct wireless_dev),y)
++ccflags-y += -DRTW_CFG80211_KEY_OPS_WDEV
++endif
++ifeq ($(call rtw_kdecl,net/cfg80211.h,[(][*]add_key[)],enum nl80211_key_type),y)
++ccflags-y += -DRTW_CFG80211_KEY_TYPE_ENUM
++endif
++ifeq ($(call rtw_kdecl,net/cfg80211.h,[(][*]set_default_mgmt_key[)],struct wireless_dev),y)
++ccflags-y += -DRTW_CFG80211_MGMT_KEY_WDEV
++endif
++ifeq ($(call rtw_kdecl,net/cfg80211.h,[(][*]get_station[)],struct wireless_dev),y)
++ccflags-y += -DRTW_CFG80211_STA_OPS_WDEV
++endif
++ifeq ($(call rtw_kdecl,net/cfg80211.h,^void cfg80211_new_sta[^_a-z],struct wireless_dev),y)
++ccflags-y += -DRTW_CFG80211_NEW_STA_WDEV
++endif
++ifeq ($(call rtw_kdecl,net/cfg80211.h,[(][*]remain_on_channel[)],rx_addr),y)
++ccflags-y += -DRTW_CFG80211_ROC_RX_ADDR
++endif
++ifeq ($(call rtw_kdecl,net/cfg80211.h,[(][*]remain_on_channel[)],u64 cookie),y)
++ccflags-y += -DRTW_CFG80211_ROC_COOKIE_VAL
++endif
++ifeq ($(call rtw_kdecl,net/cfg80211.h,[(][*]mgmt_tx[)],u64 cookie),y)
++ccflags-y += -DRTW_CFG80211_MGMT_TX_COOKIE_VAL
++endif
++ifneq ($(call rtw_khdr,linux/netdevice.h),)
++ifeq ($(call rtw_kdecl,linux/netdevice.h,[(][*]ndo_do_ioctl[)],ifreq),)
++ccflags-y += -DRTW_NO_NDO_DO_IOCTL
++endif
++endif
++
+ ########### this part for *.mk ############################
+ include $(src)/hal/phydm/phydm.mk
+ 
+diff --git a/core/rtw_br_ext.c b/core/rtw_br_ext.c
+index c80474e..19d7739 100644
+--- a/core/rtw_br_ext.c
++++ b/core/rtw_br_ext.c
+@@ -23,6 +23,14 @@
+ 	#include <linux/if_pppox.h>
+ #endif
+ 
++/*
++ * Newer kernels hide the pppoe_hdr.tag[] / pppoe_tag.tag_data[] flexible
++ * arrays from kernel code; address the trailing data directly (identical
++ * layout on every kernel, both structs are packed).
++ */
++#define RTW_PPPOE_TAGS(ph)	((struct pppoe_tag *)((struct pppoe_hdr *)(ph) + 1))
++#define RTW_PPPOE_TAG_DATA(t)	((char *)((struct pppoe_tag *)(t) + 1))
++
+ #if 1	/* rtw_wifi_driver */
+ 	#include <drv_types.h>
+ #else	/* rtw_wifi_driver */
+@@ -109,7 +117,7 @@ static __inline__ unsigned char *__nat25_find_pppoe_tag(struct pppoe_hdr *ph, un
+ 	unsigned char *cur_ptr, *start_ptr;
+ 	unsigned short tagLen, tagType;
+ 
+-	start_ptr = cur_ptr = (unsigned char *)ph->tag;
++	start_ptr = cur_ptr = (unsigned char *)RTW_PPPOE_TAGS(ph);
+ 	while ((cur_ptr - start_ptr) < ntohs(ph->length)) {
+ 		/* prevent un-alignment access */
+ 		tagType = (unsigned short)((cur_ptr[0] << 8) + cur_ptr[1]);
+@@ -135,12 +143,12 @@ static __inline__ int __nat25_add_pppoe_tag(struct sk_buff *skb, struct pppoe_ta
+ 
+ 	skb_put(skb, data_len);
+ 	/* have a room for new tag */
+-	memmove(((unsigned char *)ph->tag + data_len), (unsigned char *)ph->tag, ntohs(ph->length));
++	memmove(((unsigned char *)RTW_PPPOE_TAGS(ph) + data_len), (unsigned char *)RTW_PPPOE_TAGS(ph), ntohs(ph->length));
+ 	ph->length = htons(ntohs(ph->length) + data_len);
+ #if (defined __GNUC__) && (__GNUC__ > 10)
+     #pragma GCC diagnostic ignored "-Wstringop-overread"
+ #endif
+-	memcpy((unsigned char *)ph->tag, tag, data_len);
++	memcpy((unsigned char *)RTW_PPPOE_TAGS(ph), tag, data_len);
+ #if (defined __GNUC__) && (__GNUC__ > 10)
+     #pragma GCC diagnostic pop
+ #endif
+@@ -953,8 +961,8 @@ int nat25_db_handle(_adapter *priv, struct sk_buff *skb, int method)
+ 								return -1;
+ 							}
+ 
+-							memcpy(tag->tag_data + MAGIC_CODE_LEN + RTL_RELAY_TAG_LEN,
+-							       pOldTag->tag_data, old_tag_len);
++							memcpy(RTW_PPPOE_TAG_DATA(tag) + MAGIC_CODE_LEN + RTL_RELAY_TAG_LEN,
++							       RTW_PPPOE_TAG_DATA(pOldTag), old_tag_len);
+ 
+ 							if (skb_pull_and_merge(skb, (unsigned char *)pOldTag, TAG_HDR_LEN + old_tag_len) < 0) {
+ 								DEBUG_ERR("call skb_pull_and_merge() failed in PADI/R packet!\n");
+@@ -967,9 +975,9 @@ int nat25_db_handle(_adapter *priv, struct sk_buff *skb, int method)
+ 						tag->tag_len = htons(MAGIC_CODE_LEN + RTL_RELAY_TAG_LEN + old_tag_len);
+ 
+ 						/* insert the magic_code+client mac in relay tag */
+-						pMagic = (unsigned short *)tag->tag_data;
++						pMagic = (unsigned short *)RTW_PPPOE_TAG_DATA(tag);
+ 						*pMagic = htons(MAGIC_CODE);
+-						memcpy(tag->tag_data + MAGIC_CODE_LEN, skb->data + ETH_ALEN, ETH_ALEN);
++						memcpy(RTW_PPPOE_TAG_DATA(tag) + MAGIC_CODE_LEN, skb->data + ETH_ALEN, ETH_ALEN);
+ 
+ 						/* Add relay tag */
+ 						if (__nat25_add_pppoe_tag(skb, tag) < 0)
+@@ -1030,14 +1038,14 @@ int nat25_db_handle(_adapter *priv, struct sk_buff *skb, int method)
+ 						return -1;
+ 					}
+ 
+-					pMagic = (unsigned short *)tag->tag_data;
++					pMagic = (unsigned short *)RTW_PPPOE_TAG_DATA(tag);
+ 					if (ntohs(*pMagic) != MAGIC_CODE) {
+ 						DEBUG_ERR("Can't find MAGIC_CODE in %s packet!\n",
+ 							(ph->code == PADO_CODE ? "PADO" : "PADS"));
+ 						return -1;
+ 					}
+ 
+-					memcpy(skb->data, tag->tag_data + MAGIC_CODE_LEN, ETH_ALEN);
++					memcpy(skb->data, RTW_PPPOE_TAG_DATA(tag) + MAGIC_CODE_LEN, ETH_ALEN);
+ 
+ 					if (tagLen > MAGIC_CODE_LEN + RTL_RELAY_TAG_LEN)
+ 						offset = TAG_HDR_LEN;
+diff --git a/core/rtw_debug.c b/core/rtw_debug.c
+index 22ff44f..fcd924d 100644
+--- a/core/rtw_debug.c
++++ b/core/rtw_debug.c
+@@ -539,7 +539,7 @@ void dump_adapters_status(void *sel, struct dvobj_priv *dvobj)
+ 				char tmp_str[10] = {'\0'};
+ 
+ 				len = snprintf(tmp_str, sizeof(tmp_str), "%s", "ap_id:");
+-				strncpy(p, tmp_str, len);
++				rtw_strncpy(p, tmp_str, len);
+ 				p += len;
+ 				_rtw_memset(&tmp_str, '\0', sizeof(tmp_str));
+ 				#ifdef DBG_HW_PORT
+@@ -547,7 +547,7 @@ void dump_adapters_status(void *sel, struct dvobj_priv *dvobj)
+ 				#else
+ 				len = snprintf(tmp_str, sizeof(tmp_str), "%d", iface->vap_id);
+ 				#endif
+-				strncpy(p, tmp_str, len);
++				rtw_strncpy(p, tmp_str, len);
+ 			}
+ 			#endif
+ 			#ifdef CONFIG_CLIENT_PORT_CFG
+@@ -557,7 +557,7 @@ void dump_adapters_status(void *sel, struct dvobj_priv *dvobj)
+ 				char tmp_str[10] = {'\0'};
+ 
+ 				len = snprintf(tmp_str, sizeof(tmp_str), "%s", "c_pid:");
+-				strncpy(p, tmp_str, len);
++				rtw_strncpy(p, tmp_str, len);
+ 				p += len;
+ 				_rtw_memset(&tmp_str, '\0', sizeof(tmp_str));
+ 				#ifdef DBG_HW_PORT
+@@ -565,7 +565,7 @@ void dump_adapters_status(void *sel, struct dvobj_priv *dvobj)
+ 				#else
+ 				len = snprintf(tmp_str, sizeof(tmp_str), "%d", iface->client_port);
+ 				#endif
+-				strncpy(p, tmp_str, len);
++				rtw_strncpy(p, tmp_str, len);
+ 			}
+ 			#endif
+ 
+@@ -6971,11 +6971,11 @@ inline void RTW_BUF_DUMP_SEL(uint _loglevel, void *sel, u8 *_titlestring,
+ 		if (_titlestring) {
+ 			if (sel == RTW_DBGDUMP) {
+ 				len = snprintf(str_val, sizeof(str_val), "%s", DRIVER_PREFIX);
+-				strncpy(p, str_val, len);
++				rtw_strncpy(p, str_val, len);
+ 				p += len;
+ 			}
+ 			len = snprintf(str_val, sizeof(str_val), "%s", _titlestring);
+-			strncpy(p, str_val, len);
++			rtw_strncpy(p, str_val, len);
+ 			p += len;
+ 		}
+ 		if (p != &str_out[0]) {
+@@ -6990,18 +6990,18 @@ inline void RTW_BUF_DUMP_SEL(uint _loglevel, void *sel, u8 *_titlestring,
+ 			p = &str_out[0];
+ 			if (sel == RTW_DBGDUMP) {
+ 				len = snprintf(str_val, sizeof(str_val), "%s", DRIVER_PREFIX);
+-				strncpy(p, str_val, len);
++				rtw_strncpy(p, str_val, len);
+ 				p += len;
+ 			}
+ 			if (_idx_show) {
+ 				len = snprintf(str_val, sizeof(str_val), "0x%03X: ", __i * RTW_BUFDUMP_BSIZE);
+-				strncpy(p, str_val, len);
++				rtw_strncpy(p, str_val, len);
+ 				p += len;
+ 			}
+ 			for (__j =0; __j < RTW_BUFDUMP_BSIZE; __j++) {
+ 				idx = __i * RTW_BUFDUMP_BSIZE + __j;
+ 				len = snprintf(str_val, sizeof(str_val), "%02X%s", ptr[idx], (((__j + 1) % 4) == 0) ? "  " : " ");
+-				strncpy(p, str_val, len);
++				rtw_strncpy(p, str_val, len);
+ 				p += len;
+ 			}
+ 			_RTW_STR_DUMP_SEL(sel, str_out);
+@@ -7011,18 +7011,18 @@ inline void RTW_BUF_DUMP_SEL(uint _loglevel, void *sel, u8 *_titlestring,
+ 		p = &str_out[0];
+ 		if ((sel == RTW_DBGDUMP) && remain_byte) {
+ 			len = snprintf(str_val, sizeof(str_val), "%s", DRIVER_PREFIX);
+-			strncpy(p, str_val, len);
++			rtw_strncpy(p, str_val, len);
+ 			p += len;
+ 		}
+ 		if (_idx_show && remain_byte) {
+ 			len = snprintf(str_val, sizeof(str_val), "0x%03X: ", block_num * RTW_BUFDUMP_BSIZE);
+-			strncpy(p, str_val, len);
++			rtw_strncpy(p, str_val, len);
+ 			p += len;
+ 		}
+ 		for (__i = 0; __i < remain_byte; __i++) {
+ 			idx = block_num * RTW_BUFDUMP_BSIZE + __i;
+ 			len = snprintf(str_val, sizeof(str_val), "%02X%s", ptr[idx], (((__i + 1) % 4) == 0) ? "  " : " ");
+-			strncpy(p, str_val, len);
++			rtw_strncpy(p, str_val, len);
+ 			p += len;
+ 		}
+ 		_RTW_STR_DUMP_SEL(sel, str_out);
+diff --git a/core/rtw_wlan_util.c b/core/rtw_wlan_util.c
+index 8172459..7a8ec08 100644
+--- a/core/rtw_wlan_util.c
++++ b/core/rtw_wlan_util.c
+@@ -4357,7 +4357,7 @@ bool rtw_wowlan_parser_pattern_cmd(u8 *input, char *pattern,
+ 		} else {
+ 			u8 hex;
+ 
+-			strncpy(member, input, len);
++			rtw_strncpy(member, input, len);
+ 			if (!rtw_check_pattern_valid(member, sizeof(member))) {
+ 				RTW_INFO("%s:[ERROR] pattern is invalid!!\n",
+ 					 __func__);
+diff --git a/hal/hal_com.c b/hal/hal_com.c
+index 7ef3222..859fe19 100644
+--- a/hal/hal_com.c
++++ b/hal/hal_com.c
+@@ -12312,7 +12312,7 @@ ParseQualifiedString(
+ 		return _FALSE;
+ 
+ 	j = (*Start) - 2;
+-	strncpy((char *)Out, (const char *)(In + i), j - i + 1);
++	rtw_strncpy((char *)Out, (const char *)(In + i), j - i + 1);
+ 
+ 	return _TRUE;
+ }
+diff --git a/hal/hal_com_phycfg.c b/hal/hal_com_phycfg.c
+index ada38b2..fa1f1c7 100644
+--- a/hal/hal_com_phycfg.c
++++ b/hal/hal_com_phycfg.c
+@@ -4858,9 +4858,9 @@ PHY_ConfigRFWithTxPwrTrackParaFile(
+ 				if (strlen(szLine) < 10 || szLine[0] != '[')
+ 					continue;
+ 
+-				strncpy(band, szLine + 1, 2);
+-				strncpy(path, szLine + 5, 1);
+-				strncpy(sign, szLine + 8, 1);
++				rtw_strncpy(band, szLine + 1, 2);
++				rtw_strncpy(path, szLine + 5, 1);
++				rtw_strncpy(sign, szLine + 8, 1);
+ 
+ 				i = 10; /* szLine+10 */
+ 				if (!ParseQualifiedString(szLine, &i, rate, '[', ']')) {
+diff --git a/hal/phydm/phydm.mk b/hal/phydm/phydm.mk
+index a05df64..cafb0f6 100644
+--- a/hal/phydm/phydm.mk
++++ b/hal/phydm/phydm.mk
+@@ -1,4 +1,4 @@
+-EXTRA_CFLAGS += -I$(src)/hal/phydm
++ccflags-y += -I$(src)/hal/phydm
+ 
+ _PHYDM_FILES := hal/phydm/phydm_debug.o	\
+ 								hal/phydm/phydm_antdiv.o\
+diff --git a/hal/phydm/phydm_debug.c b/hal/phydm/phydm_debug.c
+index 57d24e0..15a9044 100644
+--- a/hal/phydm/phydm_debug.c
++++ b/hal/phydm/phydm_debug.c
+@@ -4383,7 +4383,7 @@ void phydm_fw_trace_handler(void *dm_void, u8 *cmd_buf, u8 cmd_len)
+ 		  "[FW debug message] freg_num = (( %d )), c2h_seq=(( %d ))\n",
+ 		  freg_num, c2h_seq);
+ 
+-	strncpy(debug_trace_11byte, &cmd_buf[1], (cmd_len - 1));
++	rtw_strncpy(debug_trace_11byte, &cmd_buf[1], (cmd_len - 1));
+ 	debug_trace_11byte[cmd_len - 1] = '\0';
+ 	PHYDM_DBG(dm, DBG_FW_TRACE, "[FW debug message] %s\n",
+ 		  debug_trace_11byte);
+@@ -4414,7 +4414,7 @@ void phydm_fw_trace_handler(void *dm_void, u8 *cmd_buf, u8 cmd_len)
+ 		return;
+ 	}
+ 
+-	strncpy((char *)&dm->fw_debug_trace[dm->c2h_cmd_start],
++	rtw_strncpy((char *)&dm->fw_debug_trace[dm->c2h_cmd_start],
+ 		(char *)&cmd_buf[1], (cmd_len - 1));
+ 	dm->c2h_cmd_start += (cmd_len - 1);
+ 	dm->fw_buff_is_enpty = false;
+diff --git a/hal/rtl8812a/rtl8812a_phycfg.c b/hal/rtl8812a/rtl8812a_phycfg.c
+index 4641688..46a345d 100644
+--- a/hal/rtl8812a/rtl8812a_phycfg.c
++++ b/hal/rtl8812a/rtl8812a_phycfg.c
+@@ -41,6 +41,13 @@ int transmit_power_boost = 2;
+ // Zero disables it. Default: 0
+ int transmit_power_override = 0;
+ 
++#ifdef PLATFORM_LINUX
++module_param(transmit_power_boost, int, 0644);
++MODULE_PARM_DESC(transmit_power_boost, "8812A/8821A: TX gain index steps (0.5 dB) added to the calibrated power; takes effect at the next channel or power change (default 2)");
++module_param(transmit_power_override, int, 0644);
++MODULE_PARM_DESC(transmit_power_override, "8812A/8821A: one TX gain index (1-63, 0.5 dB steps) for every rate and chain instead of the calibrated power; 0 = off (default)");
++#endif
++
+ /* Manual Transmit Power Control */
+ 
+ u32
+@@ -594,6 +601,14 @@ PHY_GetTxPowerIndex_8812A(
+ 
+ 	if (transmit_power_override != 0)
+ 		power_idx = transmit_power_override;
++
++	/* "iw ... set txpower": fixed replaces the result, limit caps it */
++	if (pHalData->txpwr_user_mode == RTW_TXPWR_USER_FIXED)
++		power_idx = pHalData->txpwr_user_idx;
++	else if (pHalData->txpwr_user_mode == RTW_TXPWR_USER_LIMITED
++		&& power_idx > pHalData->txpwr_user_idx)
++		power_idx = pHalData->txpwr_user_idx;
++
+ 	if (power_idx < 1)
+ 		power_idx = 1;
+ 
+diff --git a/include/hal_data.h b/include/hal_data.h
+index 3f28e15..fef25d1 100644
+--- a/include/hal_data.h
++++ b/include/hal_data.h
+@@ -332,10 +332,15 @@ struct txpwr_lmt_ent {
+ 		[MAX_TX_COUNT];
+ #endif
+ 
+-	char regd_name[0];
++	char regd_name[];
+ };
+ #endif /* CONFIG_TXPWR_LIMIT */
+ 
++/* cfg80211 set_tx_power state of 8812A/8821A (txpwr_user_mode) */
++#define RTW_TXPWR_USER_AUTO	0	/* calibrated power (efuse + boost/override) */
++#define RTW_TXPWR_USER_FIXED	1	/* txpwr_user_idx for every rate and chain */
++#define RTW_TXPWR_USER_LIMITED	2	/* calibrated power capped at txpwr_user_idx */
++
+ typedef struct hal_com_data {
+ 	HAL_VERSION			version_id;
+ 	RT_MULTI_FUNC		MultiFunc; /* For multi-function consideration. */
+@@ -494,6 +499,8 @@ typedef struct hal_com_data {
+ 	u8	txpwr_limit_from_file:1;
+ 	u8	rf_power_tracking_type;
+ 	u8	CurrentTxPwrIdx;
++	u8	txpwr_user_mode;	/* RTW_TXPWR_USER_* */
++	u8	txpwr_user_idx;		/* TX gain index for FIXED/LIMITED */
+ 
+ 	/* Read/write are allow for following hardware information variables	 */
+ 	u8	crystal_cap;
+diff --git a/include/ieee80211.h b/include/ieee80211.h
+index d70326f..5ddc027 100644
+--- a/include/ieee80211.h
++++ b/include/ieee80211.h
+@@ -323,7 +323,7 @@ typedef struct ieee_param {
+ 		struct {
+ 			u32 len;
+ 			u8 reserved[32];
+-			u8 data[0];
++			u8 data[];
+ 		} wpa_ie;
+ 		struct {
+ 			int command;
+@@ -336,7 +336,7 @@ typedef struct ieee_param {
+ 			u8 idx;
+ 			u8 seq[8]; /* sequence counter (set: RX, get: TX) */
+ 			u16 key_len;
+-			u8 key[0];
++			u8 key[];
+ 		} crypt;
+ #ifdef CONFIG_AP_MODE
+ 		struct {
+@@ -348,7 +348,7 @@ typedef struct ieee_param {
+ 		} add_sta;
+ 		struct {
+ 			u8	reserved[2];/* for set max_num_sta */
+-			u8	buf[0];
++			u8	buf[];
+ 		} bcn_ie;
+ #endif
+ 
+@@ -359,7 +359,7 @@ typedef struct ieee_param {
+ typedef struct ieee_param_ex {
+ 	u32 cmd;
+ 	u8 sta_addr[ETH_ALEN];
+-	u8 data[0];
++	u8 data[];
+ } ieee_param_ex;
+ 
+ struct sta_data {
+@@ -1235,7 +1235,7 @@ struct ieee80211_info_element_hdr {
+ struct ieee80211_info_element {
+ 	u8 id;
+ 	u8 len;
+-	u8 data[0];
++	u8 data[];
+ } __attribute__((packed));
+ #endif
+ 
+@@ -1308,7 +1308,7 @@ struct ieee80211_txb {
+ 	u16 reserved;
+ 	u16 frag_size;
+ 	u16 payload_size;
+-	struct sk_buff *fragments[0];
++	struct sk_buff *fragments[];
+ };
+ 
+ 
+diff --git a/include/ieee80211_ext.h b/include/ieee80211_ext.h
+index 3ac0780..86a1fe0 100644
+--- a/include/ieee80211_ext.h
++++ b/include/ieee80211_ext.h
+@@ -189,7 +189,7 @@ struct ieee80211_mgmt {
+ 			u16 auth_transaction;
+ 			u16 status_code;
+ 			/* possibly followed by Challenge text */
+-			u8 variable[0];
++			u8 variable[];
+ 		}  __attribute__((packed)) auth;
+ 		struct {
+ 			u16 reason_code;
+@@ -198,21 +198,21 @@ struct ieee80211_mgmt {
+ 			u16 capab_info;
+ 			u16 listen_interval;
+ 			/* followed by SSID and Supported rates */
+-			u8 variable[0];
++			u8 variable[];
+ 		}  __attribute__((packed)) assoc_req;
+ 		struct {
+ 			u16 capab_info;
+ 			u16 status_code;
+ 			u16 aid;
+ 			/* followed by Supported rates */
+-			u8 variable[0];
++			u8 variable[];
+ 		}  __attribute__((packed)) assoc_resp, reassoc_resp;
+ 		struct {
+ 			u16 capab_info;
+ 			u16 listen_interval;
+ 			u8 current_ap[6];
+ 			/* followed by SSID and Supported rates */
+-			u8 variable[0];
++			u8 variable[];
+ 		}  __attribute__((packed)) reassoc_req;
+ 		struct {
+ 			u16 reason_code;
+@@ -223,11 +223,11 @@ struct ieee80211_mgmt {
+ 			u16 capab_info;
+ 			/* followed by some of SSID, Supported rates,
+ 			 * FH Params, DS Params, CF Params, IBSS Params, TIM */
+-			u8 variable[0];
++			u8 variable[];
+ 		}  __attribute__((packed)) beacon;
+ 		struct {
+ 			/* only variable items: SSID, Supported rates */
+-			u8 variable[0];
++			u8 variable[];
+ 		}  __attribute__((packed)) probe_req;
+ 		struct {
+ 			__le64 timestamp;
+@@ -235,7 +235,7 @@ struct ieee80211_mgmt {
+ 			u16 capab_info;
+ 			/* followed by some of SSID, Supported rates,
+ 			 * FH Params, DS Params, CF Params, IBSS Params */
+-			u8 variable[0];
++			u8 variable[];
+ 		}  __attribute__((packed)) probe_resp;
+ 		struct {
+ 			u8 category;
+@@ -244,7 +244,7 @@ struct ieee80211_mgmt {
+ 					u8 action_code;
+ 					u8 dialog_token;
+ 					u8 status_code;
+-					u8 variable[0];
++					u8 variable[];
+ 				}  __attribute__((packed)) wme_action;
+ #if 0
+ 				struct {
+@@ -291,11 +291,11 @@ struct ieee80211_mgmt {
+ 					 * and directly by supported rates in
+ 					 * plink_open and plink_close
+ 					 */
+-					u8 variable[0];
++					u8 variable[];
+ 				}  __attribute__((packed)) plink_action;
+ 				struct {
+ 					u8 action_code;
+-					u8 variable[0];
++					u8 variable[];
+ 				}  __attribute__((packed)) mesh_action;
+ 			} __attribute__((packed)) u;
+ 		}  __attribute__((packed)) action;
+diff --git a/include/ip.h b/include/ip.h
+index 4feb98f..f3e1db2 100644
+--- a/include/ip.h
++++ b/include/ip.h
+@@ -104,7 +104,7 @@ struct ip_options {
+ 	unsigned char router_alert;
+ 	unsigned char __pad1;
+ 	unsigned char __pad2;
+-	unsigned char __data[0];
++	unsigned char __data[];
+ };
+ 
+ #define optlength(opt) (sizeof(struct ip_options) + opt->optlen)
+diff --git a/include/osdep_service.h b/include/osdep_service.h
+index bbc2dbf..1d42e23 100644
+--- a/include/osdep_service.h
++++ b/include/osdep_service.h
+@@ -413,7 +413,7 @@ static __inline void thread_enter(char *name)
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 17, 0)
+ void thread_exit(_completion *comp);
+ #else
+-void kthread_thread_exit(_completion *comp);
++__noreturn void kthread_thread_exit(_completion *comp);
+ #endif
+ void _rtw_init_completion(_completion *comp);
+ void _rtw_wait_for_comp_timeout(_completion *comp);
+@@ -708,7 +708,7 @@ struct rtw_cbuf {
+ 	u32 write;
+ 	u32 read;
+ 	u32 size;
+-	void *bufs[0];
++	void *bufs[];
+ };
+ 
+ bool rtw_cbuf_full(struct rtw_cbuf *cbuf);
+diff --git a/include/osdep_service_linux.h b/include/osdep_service_linux.h
+index 684d685..2bc3b8e 100644
+--- a/include/osdep_service_linux.h
++++ b/include/osdep_service_linux.h
+@@ -349,6 +349,42 @@ __inline static _list	*get_list_head(_queue	*queue)
+ 	return &(queue->queue);
+ }
+ 
++/*
++ * Timer API compat: kernel 6.2 added timer_delete[_sync](), 6.15 removed
++ * del_timer[_sync](), and 6.16 replaced from_timer() with timer_container_of().
++ */
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0))
++#ifndef del_timer_sync
++#define del_timer_sync(t)	timer_delete_sync(t)
++#endif
++#ifndef del_timer
++#define del_timer(t)		timer_delete(t)
++#endif
++#endif
++#if !defined(from_timer) && defined(timer_container_of)
++#define from_timer(var, callback_timer, timer_fieldname) \
++	timer_container_of(var, callback_timer, timer_fieldname)
++#endif
++
++/*
++ * strncpy() was removed from the kernel. The driver relies on its exact
++ * semantics (copy at most count bytes, zero-pad, no forced terminator),
++ * so carry a private copy of the old lib/string.c implementation.
++ */
++static inline char *rtw_strncpy(char *dest, const char *src, size_t count)
++{
++	char *tmp = dest;
++
++	while (count) {
++		*tmp = *src;
++		if (*tmp != 0)
++			src++;
++		tmp++;
++		count--;
++	}
++	return dest;
++}
++
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 14, 0))
+ static inline void timer_hdl(struct timer_list *in_timer)
+ #else
+diff --git a/include/rtw_cmd.h b/include/rtw_cmd.h
+index 4df6760..1ae492f 100644
+--- a/include/rtw_cmd.h
++++ b/include/rtw_cmd.h
+@@ -873,25 +873,25 @@ struct getcurtxpwrlevel_rsp {
+ struct setprobereqextraie_parm {
+ 	unsigned char e_id;
+ 	unsigned char ie_len;
+-	unsigned char ie[0];
++	unsigned char ie[];
+ };
+ 
+ struct setassocreqextraie_parm {
+ 	unsigned char e_id;
+ 	unsigned char ie_len;
+-	unsigned char ie[0];
++	unsigned char ie[];
+ };
+ 
+ struct setproberspextraie_parm {
+ 	unsigned char e_id;
+ 	unsigned char ie_len;
+-	unsigned char ie[0];
++	unsigned char ie[];
+ };
+ 
+ struct setassocrspextraie_parm {
+ 	unsigned char e_id;
+ 	unsigned char ie_len;
+-	unsigned char ie[0];
++	unsigned char ie[];
+ };
+ 
+ 
+diff --git a/include/rtw_ioctl.h b/include/rtw_ioctl.h
+index 9c698c5..0a4db6d 100644
+--- a/include/rtw_ioctl.h
++++ b/include/rtw_ioctl.h
+@@ -95,6 +95,7 @@ static NDIS_STATUS oid_null_function(struct oid_par_priv *poid_par_priv)
+ 
+ #if defined(PLATFORM_LINUX) && defined(CONFIG_WIRELESS_EXT)
+ extern struct iw_handler_def  rtw_handlers_def;
++extern void rtw_wext_private_gate_init(void);
+ #endif
+ 
+ extern void rtw_request_wps_pbc_event(_adapter *padapter);
+diff --git a/include/rtw_mp_ioctl.h b/include/rtw_mp_ioctl.h
+index 2127ec1..6968468 100644
+--- a/include/rtw_mp_ioctl.h
++++ b/include/rtw_mp_ioctl.h
+@@ -47,7 +47,7 @@ typedef struct _EEPROM_RW_PARAM {
+ typedef struct _EFUSE_ACCESS_STRUCT_ {
+ 	u16	start_addr;
+ 	u16	cnts;
+-	u8	data[0];
++	u8	data[];
+ } EFUSE_ACCESS_STRUCT, *PEFUSE_ACCESS_STRUCT;
+ 
+ typedef struct _BURST_RW_REG {
+@@ -445,7 +445,7 @@ struct mp_ioctl_handler {
+ struct mp_ioctl_param {
+ 	u32 subcode;
+ 	u32 len;
+-	u8 data[0];
++	u8 data[];
+ };
+ 
+ #define GEN_MP_IOCTL_SUBCODE(code) _MP_IOCTL_ ## code ## _CMD_
+diff --git a/include/rtw_rf.h b/include/rtw_rf.h
+index e367734..781fd24 100644
+--- a/include/rtw_rf.h
++++ b/include/rtw_rf.h
+@@ -175,7 +175,7 @@ struct regd_exc_ent {
+ 	_list list;
+ 	char country[2];
+ 	u8 domain;
+-	char regd_name[0];
++	char regd_name[];
+ };
+ 
+ void dump_regd_exc_list(void *sel, struct rf_ctl_t *rfctl);
+diff --git a/include/wlan_bssdef.h b/include/wlan_bssdef.h
+index e078eb8..fc3d3a1 100644
+--- a/include/wlan_bssdef.h
++++ b/include/wlan_bssdef.h
+@@ -95,7 +95,7 @@ typedef struct _NDIS_802_11_FIXED_IEs {
+ typedef struct _NDIS_802_11_VARIABLE_IEs {
+ 	UCHAR  ElementID;
+ 	UCHAR  Length;
+-	UCHAR  data[1];
++	UCHAR  data[];
+ } NDIS_802_11_VARIABLE_IEs, *PNDIS_802_11_VARIABLE_IEs;
+ 
+ 
+@@ -343,7 +343,7 @@ typedef struct _NDIS_802_11_FIXED_IEs {
+ typedef struct _NDIS_802_11_VARIABLE_IEs {
+ 	UCHAR  ElementID;
+ 	UCHAR  Length;
+-	UCHAR  data[1];
++	UCHAR  data[];
+ } NDIS_802_11_VARIABLE_IEs, *PNDIS_802_11_VARIABLE_IEs;
+ 
+ 
+diff --git a/os_dep/linux/ioctl_cfg80211.c b/os_dep/linux/ioctl_cfg80211.c
+index ec47e95..bef71b7 100644
+--- a/os_dep/linux/ioctl_cfg80211.c
++++ b/os_dep/linux/ioctl_cfg80211.c
+@@ -19,6 +19,13 @@
+ 
+ #ifdef CONFIG_IOCTL_CFG80211
+ 
++/* cfg80211_new_sta()/cfg80211_del_sta() take the wireless_dev too */
++#ifdef RTW_CFG80211_NEW_STA_WDEV
++#define RTW_NEW_STA_DEV(ndev)	((ndev)->ieee80211_ptr)
++#else
++#define RTW_NEW_STA_DEV(ndev)	(ndev)
++#endif
++
+ #ifndef DBG_RTW_CFG80211_STA_PARAM
+ #define DBG_RTW_CFG80211_STA_PARAM 0
+ #endif
+@@ -1827,7 +1834,7 @@ static int cfg80211_rtw_add_key(struct wiphy *wiphy, struct net_device *ndev
+ 		goto addkey_end;
+ 	}
+ 
+-	strncpy((char *)param->u.crypt.alg, alg_name, IEEE_CRYPT_ALG_NAME_LEN);
++	rtw_strncpy((char *)param->u.crypt.alg, alg_name, IEEE_CRYPT_ALG_NAME_LEN);
+ 
+ 
+ 	if (!mac_addr || is_broadcast_ether_addr(mac_addr)
+@@ -3365,7 +3372,11 @@ exit:
+ 	return ret;
+ }
+ 
+-static int cfg80211_rtw_set_wiphy_params(struct wiphy *wiphy, u32 changed)
++static int cfg80211_rtw_set_wiphy_params(struct wiphy *wiphy,
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0))
++	int radio_idx,
++#endif
++	u32 changed)
+ {
+ #if 0
+ 	struct iwm_priv *iwm = wiphy_to_iwm(wiphy);
+@@ -4263,64 +4274,76 @@ static int cfg80211_rtw_disconnect(struct wiphy *wiphy, struct net_device *ndev,
+ 	return 0;
+ }
+ 
++/*
++ * TX power. Upstream stored the requested dBm in CurrentTxPwrIdx, which only
++ * the 8814A power path reads, so on 8812A/8821A "iw set txpower" changed
++ * the reported number and nothing else. Here fixed/limit/auto reach
++ * PHY_GetTxPowerIndex_8812A as a TX gain index (txgi_pdbm steps per dBm,
++ * 1..txgi_max), and get_txpower reports the index the radio is using. The
++ * dBm values are the chip's nominal scale, not calibrated radiated power.
++ */
+ static int cfg80211_rtw_set_txpower(struct wiphy *wiphy,
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
+ 	struct wireless_dev *wdev,
+ #endif
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0))
++	int radio_idx,
++#endif
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 36)) || defined(COMPAT_KERNEL_RELEASE)
+ 	enum nl80211_tx_power_setting type, int mbm)
+ #else
+ 	enum tx_power_setting type, int dbm)
+ #endif
+ {
+-
+-_adapter *padapter = wiphy_to_adapter(wiphy);
+-HAL_DATA_TYPE   *pHalData = GET_HAL_DATA(padapter);
+-int value;
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,36)) || defined(COMPAT_KERNEL_RELEASE)
+-	value = mbm/100;
+-#else
+-	value = dbm;
+-#endif
+-
+-if(value < 0)
+-	value = 0;
+-if(value > 40)
+-	value = 40;
+-
+-if(type == NL80211_TX_POWER_FIXED) {
+-	pHalData->CurrentTxPwrIdx = value;
+-	rtw_hal_set_tx_power_level(padapter, pHalData->current_channel);
+-} else
+-	return -EOPNOTSUPP;
+-
+-#if 0
+-	struct iwm_priv *iwm = wiphy_to_iwm(wiphy);
+-	int ret;
+-
+-	switch (type) {
+-	case NL80211_TX_POWER_AUTOMATIC:
+-		return 0;
+-	case NL80211_TX_POWER_FIXED:
+-		if (mbm < 0 || (mbm % 100))
++	_adapter *padapter = wiphy_to_adapter(wiphy);
++	HAL_DATA_TYPE *pHalData = GET_HAL_DATA(padapter);
++	struct hal_spec_t *hal_spec = GET_HAL_SPEC(padapter);
++#if (LINUX_VERSION_CODE < KERNEL_VERSION(2, 6, 36)) && !defined(COMPAT_KERNEL_RELEASE)
++	int mbm = dbm * 100;
++#endif
++	int idx;
++
++	if (mbm < 0)
++		mbm = 0;
++	if (mbm > 10000)
++		mbm = 10000;
++	idx = DIV_ROUND_CLOSEST(mbm * hal_spec->txgi_pdbm, 100);
++	if (idx < 1)
++		idx = 1;
++	if (idx > hal_spec->txgi_max)
++		idx = hal_spec->txgi_max;
++
++	if (IS_HARDWARE_TYPE_8814A(padapter)) {
++		/* 8814A adds CurrentTxPwrIdx - 18 to its calibrated index */
++		if (type == NL80211_TX_POWER_AUTOMATIC)
++			pHalData->CurrentTxPwrIdx = 20;	/* rtl8814a_dm.c default */
++		else if (type == NL80211_TX_POWER_FIXED)
++			pHalData->CurrentTxPwrIdx = rtw_min(mbm / 100, 40);
++		else
+ 			return -EOPNOTSUPP;
++	} else {
++		switch (type) {
++		case NL80211_TX_POWER_AUTOMATIC:
++			pHalData->txpwr_user_mode = RTW_TXPWR_USER_AUTO;
++			break;
++		case NL80211_TX_POWER_LIMITED:
++			pHalData->txpwr_user_idx = idx;
++			pHalData->txpwr_user_mode = RTW_TXPWR_USER_LIMITED;
++			break;
++		case NL80211_TX_POWER_FIXED:
++			pHalData->txpwr_user_idx = idx;
++			pHalData->txpwr_user_mode = RTW_TXPWR_USER_FIXED;
++			break;
++		default:
++			return -EOPNOTSUPP;
++		}
++	}
+ 
+-		if (!test_bit(IWM_STATUS_READY, &iwm->status))
+-			return 0;
++	RTW_INFO("%s type:%d mbm:%d idx:%d\n", __func__, type, mbm, idx);
+ 
+-		ret = iwm_umac_set_config_fix(iwm, UMAC_PARAM_TBL_CFG_FIX,
+-					      CFG_TX_PWR_LIMIT_USR,
+-					      MBM_TO_DBM(mbm) * 2);
+-		if (ret < 0)
+-			return ret;
++	if (rtw_is_hw_init_completed(padapter) && pHalData->current_channel)
++		rtw_hal_set_tx_power_level(padapter, pHalData->current_channel);
+ 
+-		return iwm_tx_power_trigger(iwm);
+-	default:
+-		IWM_ERR(iwm, "Unsupported power type: %d\n", type);
+-		return -EOPNOTSUPP;
+-	}
+-#endif
+-	RTW_INFO("%s\n", __func__);
+ 	return 0;
+ }
+ 
+@@ -4328,6 +4351,9 @@ static int cfg80211_rtw_get_txpower(struct wiphy *wiphy,
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
+ 	struct wireless_dev *wdev,
+ #endif
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0))
++	int radio_idx,
++#endif
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0))
+ 	unsigned int link_id,
+ #endif
+@@ -4335,10 +4361,21 @@ static int cfg80211_rtw_get_txpower(struct wiphy *wiphy,
+ {
+ 	_adapter *padapter = wiphy_to_adapter(wiphy);
+ 	HAL_DATA_TYPE *pHalData = GET_HAL_DATA(padapter);
++	struct hal_spec_t *hal_spec = GET_HAL_SPEC(padapter);
++	u8 idx;
+ 
+-	RTW_INFO("%s\n", __func__);
++	if (IS_HARDWARE_TYPE_8814A(padapter)) {
++		*dbm = pHalData->CurrentTxPwrIdx;
++		return 0;
++	}
++
++	if (!pHalData->current_channel || !hal_spec->txgi_pdbm)
++		return -ENODATA;
+ 
+-	*dbm = pHalData->CurrentTxPwrIdx;
++	/* path A, OFDM 6M: the index the radio uses on this channel */
++	idx = rtw_hal_get_tx_power_index(padapter, RF_PATH_A, MGN_6M,
++		pHalData->current_channel_bw, pHalData->current_channel, NULL);
++	*dbm = idx / hal_spec->txgi_pdbm;
+ 
+ 	return 0;
+ }
+@@ -4555,7 +4592,7 @@ void rtw_cfg80211_indicate_sta_assoc(_adapter *padapter, u8 *pmgmt_frame, uint f
+ 		#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 18, 0))
+ 		cfg80211_sinfo_alloc_tid_stats(&sinfo, GFP_KERNEL);
+ 		#endif
+-		cfg80211_new_sta(ndev, get_addr2_ptr(pmgmt_frame), &sinfo, GFP_ATOMIC);
++		cfg80211_new_sta(RTW_NEW_STA_DEV(ndev), get_addr2_ptr(pmgmt_frame), &sinfo, GFP_ATOMIC);
+ 	}
+ #else /* defined(RTW_USE_CFG80211_STA_EVENT) */
+ 	channel = pmlmeext->cur_channel;
+@@ -4601,7 +4638,7 @@ void rtw_cfg80211_indicate_sta_disassoc(_adapter *padapter, const u8 *da, unsign
+ 	RTW_INFO(FUNC_ADPT_FMT"\n", FUNC_ADPT_ARG(padapter));
+ 
+ #if defined(RTW_USE_CFG80211_STA_EVENT) || defined(COMPAT_KERNEL_RELEASE)
+-	cfg80211_del_sta(ndev, da, GFP_ATOMIC);
++	cfg80211_del_sta(RTW_NEW_STA_DEV(ndev), da, GFP_ATOMIC);
+ #else /* defined(RTW_USE_CFG80211_STA_EVENT) */
+ 	channel = pmlmeext->cur_channel;
+ 	freq = rtw_ch2freq(channel);
+@@ -4871,7 +4908,7 @@ static int rtw_cfg80211_add_monitor_if(_adapter *padapter, char *name, struct ne
+ #endif
+ 
+ 	mon_ndev->type = ARPHRD_IEEE80211_RADIOTAP;
+-	strncpy(mon_ndev->name, name, IFNAMSIZ);
++	rtw_strncpy(mon_ndev->name, name, IFNAMSIZ);
+ 	mon_ndev->name[IFNAMSIZ - 1] = 0;
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 12 ,0))
+ 	mon_ndev->needs_free_netdev = true;
+@@ -5698,7 +5735,7 @@ release_plink_ctl:
+ 
+ 			/* indicate new sta */
+ 			_rtw_memset(&sinfo, 0, sizeof(sinfo));
+-			cfg80211_new_sta(ndev, mac, &sinfo, GFP_ATOMIC);
++			cfg80211_new_sta(RTW_NEW_STA_DEV(ndev), mac, &sinfo, GFP_ATOMIC);
+ 		}
+ 		goto exit;
+ 	}
+@@ -7033,7 +7070,9 @@ static s32 cfg80211_rtw_remain_on_channel(struct wiphy *wiphy,
+ 	is_p2p_find = (duration < (pwdinfo->ext_listen_interval)) ? _TRUE : _FALSE;
+ #endif
+ 
++#ifndef RTW_CFG80211_ROC_COOKIE_VAL	/* 7.3+: cfg80211 assigned *cookie already */
+ 	*cookie = ATOMIC_INC_RETURN(&pcfg80211_wdinfo->ro_ch_cookie_gen);
++#endif
+ 
+ 	RTW_INFO(FUNC_ADPT_FMT"%s ch:%u duration:%d, cookie:0x%llx\n"
+ 		, FUNC_ADPT_ARG(padapter), wdev == wiphy_to_pd_wdev(wiphy) ? " PD" : ""
+@@ -7661,8 +7700,10 @@ static int cfg80211_rtw_mgmt_tx(struct wiphy *wiphy,
+ 	dvobj = adapter_to_dvobj(padapter);
+ 	pwdev_priv = adapter_wdev_data(padapter);
+ 
+-	/* cookie generation */
++	/* cookie generation; 7.3+: cfg80211 assigned *cookie already */
++#ifndef RTW_CFG80211_MGMT_TX_COOKIE_VAL
+ 	*cookie = pwdev_priv->mgmt_tx_cookie++;
++#endif
+ 
+ #ifdef CONFIG_DEBUG_CFG80211
+ 	RTW_INFO(FUNC_ADPT_FMT"%s len=%zu, ch=%d"
+@@ -10191,19 +10232,170 @@ void rtw_cfg80211_external_auth_status(struct wiphy *wiphy, struct net_device *d
+ 	}
+ }
+ 
++/*
++ * cfg80211 API adapters for Linux 7.x (feature macros come from the kernel
++ * header probes in the Makefile):
++ *  7.1  key and station ops take a struct wireless_dev
++ *  7.2  remain_on_channel gains rx_addr (we receive on the interface address)
++ *  7.3  cfg80211 assigns the remain_on_channel/mgmt_tx cookies and passes them in
++ *  7.4  key ops take an enum nl80211_key_type instead of bool pairwise
++ * They keep the implementations above on their original interfaces. Every
++ * wdev this driver registers has a netdev; the checks only guard against a
++ * future wdev-only interface type reaching these ops.
++ */
++#ifdef RTW_CFG80211_KEY_OPS_WDEV
++#ifdef RTW_CFG80211_KEY_TYPE_ENUM
++#define RTW_KEY_TYPE_PARAM		enum nl80211_key_type key_type
++#define RTW_KEY_TYPE_SUPPORTED(t)	((t) == NL80211_KEYTYPE_GROUP || (t) == NL80211_KEYTYPE_PAIRWISE)
++#define RTW_KEY_TYPE_PAIRWISE(t)	((t) == NL80211_KEYTYPE_PAIRWISE)
++#else
++#define RTW_KEY_TYPE_PARAM		bool key_type
++#define RTW_KEY_TYPE_SUPPORTED(t)	1
++#define RTW_KEY_TYPE_PAIRWISE(t)	(t)
++#endif
++
++static int cfg80211_rtw_add_key_wdev(struct wiphy *wiphy, struct wireless_dev *wdev,
++	int link_id, u8 key_index, RTW_KEY_TYPE_PARAM, const u8 *mac_addr,
++	struct key_params *params)
++{
++	if (!wdev->netdev || !RTW_KEY_TYPE_SUPPORTED(key_type))
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_add_key(wiphy, wdev->netdev, link_id, key_index,
++		RTW_KEY_TYPE_PAIRWISE(key_type), mac_addr, params);
++}
++
++static int cfg80211_rtw_get_key_wdev(struct wiphy *wiphy, struct wireless_dev *wdev,
++	int link_id, u8 key_index, RTW_KEY_TYPE_PARAM, const u8 *mac_addr,
++	void *cookie, void (*callback)(void *cookie, struct key_params *))
++{
++	if (!wdev->netdev || !RTW_KEY_TYPE_SUPPORTED(key_type))
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_get_key(wiphy, wdev->netdev, link_id, key_index,
++		RTW_KEY_TYPE_PAIRWISE(key_type), mac_addr, cookie, callback);
++}
++
++static int cfg80211_rtw_del_key_wdev(struct wiphy *wiphy, struct wireless_dev *wdev,
++	int link_id, u8 key_index, RTW_KEY_TYPE_PARAM, const u8 *mac_addr)
++{
++	if (!wdev->netdev || !RTW_KEY_TYPE_SUPPORTED(key_type))
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_del_key(wiphy, wdev->netdev, link_id, key_index,
++		RTW_KEY_TYPE_PAIRWISE(key_type), mac_addr);
++}
++#define RTW_OPS_KEY(fn)		fn##_wdev
++#else
++#define RTW_OPS_KEY(fn)		fn
++#endif /* RTW_CFG80211_KEY_OPS_WDEV */
++
++#ifdef RTW_CFG80211_MGMT_KEY_WDEV
++static int cfg80211_rtw_set_default_mgmt_key_wdev(struct wiphy *wiphy,
++	struct wireless_dev *wdev, int link_id, u8 key_index)
++{
++	if (!wdev->netdev)
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_set_default_mgmt_key(wiphy, wdev->netdev, link_id, key_index);
++}
++#define RTW_OPS_MGMT_KEY(fn)	fn##_wdev
++#else
++#define RTW_OPS_MGMT_KEY(fn)	fn
++#endif
++
++#ifdef RTW_CFG80211_STA_OPS_WDEV
++static int cfg80211_rtw_get_station_wdev(struct wiphy *wiphy, struct wireless_dev *wdev,
++	const u8 *mac, struct station_info *sinfo)
++{
++	if (!wdev->netdev)
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_get_station(wiphy, wdev->netdev, mac, sinfo);
++}
++
++#ifdef CONFIG_AP_MODE
++static int cfg80211_rtw_add_station_wdev(struct wiphy *wiphy, struct wireless_dev *wdev,
++	const u8 *mac, struct station_parameters *params)
++{
++	if (!wdev->netdev)
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_add_station(wiphy, wdev->netdev, mac, params);
++}
++
++static int cfg80211_rtw_del_station_wdev(struct wiphy *wiphy, struct wireless_dev *wdev,
++	struct station_del_parameters *params)
++{
++	if (!wdev->netdev)
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_del_station(wiphy, wdev->netdev, params);
++}
++
++static int cfg80211_rtw_change_station_wdev(struct wiphy *wiphy, struct wireless_dev *wdev,
++	const u8 *mac, struct station_parameters *params)
++{
++	if (!wdev->netdev)
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_change_station(wiphy, wdev->netdev, mac, params);
++}
++
++static int cfg80211_rtw_dump_station_wdev(struct wiphy *wiphy, struct wireless_dev *wdev,
++	int idx, u8 *mac, struct station_info *sinfo)
++{
++	if (!wdev->netdev)
++		return -EOPNOTSUPP;
++	return cfg80211_rtw_dump_station(wiphy, wdev->netdev, idx, mac, sinfo);
++}
++#endif /* CONFIG_AP_MODE */
++#define RTW_OPS_STA(fn)		fn##_wdev
++#else
++#define RTW_OPS_STA(fn)		fn
++#endif /* RTW_CFG80211_STA_OPS_WDEV */
++
++#if defined(CONFIG_P2P) && (defined(RTW_CFG80211_ROC_RX_ADDR) || defined(RTW_CFG80211_ROC_COOKIE_VAL))
++static s32 cfg80211_rtw_remain_on_channel_compat(struct wiphy *wiphy,
++	struct wireless_dev *wdev, struct ieee80211_channel *channel,
++	unsigned int duration,
++#ifdef RTW_CFG80211_ROC_COOKIE_VAL
++	u64 cookie
++#else
++	u64 *cookie
++#endif
++#ifdef RTW_CFG80211_ROC_RX_ADDR
++	, const u8 *rx_addr
++#endif
++	)
++{
++#ifdef RTW_CFG80211_ROC_COOKIE_VAL
++	return cfg80211_rtw_remain_on_channel(wiphy, wdev, channel, duration, &cookie);
++#else
++	return cfg80211_rtw_remain_on_channel(wiphy, wdev, channel, duration, cookie);
++#endif
++}
++#define RTW_OPS_ROC(fn)		fn##_compat
++#else
++#define RTW_OPS_ROC(fn)		fn
++#endif
++
++#ifdef RTW_CFG80211_MGMT_TX_COOKIE_VAL
++static int cfg80211_rtw_mgmt_tx_cookie_val(struct wiphy *wiphy, struct wireless_dev *wdev,
++	struct cfg80211_mgmt_tx_params *params, u64 cookie)
++{
++	return cfg80211_rtw_mgmt_tx(wiphy, wdev, params, &cookie);
++}
++#define RTW_OPS_MGMT_TX(fn)	fn##_cookie_val
++#else
++#define RTW_OPS_MGMT_TX(fn)	fn
++#endif
++
+ static struct cfg80211_ops rtw_cfg80211_ops = {
+ 	.change_virtual_intf = cfg80211_rtw_change_iface,
+-	.add_key = cfg80211_rtw_add_key,
+-	.get_key = cfg80211_rtw_get_key,
+-	.del_key = cfg80211_rtw_del_key,
++	.add_key = RTW_OPS_KEY(cfg80211_rtw_add_key),
++	.get_key = RTW_OPS_KEY(cfg80211_rtw_get_key),
++	.del_key = RTW_OPS_KEY(cfg80211_rtw_del_key),
+ 	.set_default_key = cfg80211_rtw_set_default_key,
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 30))
+-	.set_default_mgmt_key = cfg80211_rtw_set_default_mgmt_key,
++	.set_default_mgmt_key = RTW_OPS_MGMT_KEY(cfg80211_rtw_set_default_mgmt_key),
+ #endif
+ #if defined(CONFIG_GTK_OL) && (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 1, 0))
+ 	.set_rekey_data = cfg80211_rtw_set_rekey_data,
+ #endif /*CONFIG_GTK_OL*/
+-	.get_station = cfg80211_rtw_get_station,
++	.get_station = RTW_OPS_STA(cfg80211_rtw_get_station),
+ 	.scan = cfg80211_rtw_scan,
+ 	.set_wiphy_params = cfg80211_rtw_set_wiphy_params,
+ 	.connect = cfg80211_rtw_connect,
+@@ -10238,10 +10430,10 @@ static struct cfg80211_ops rtw_cfg80211_ops = {
+ 	.set_mac_acl = cfg80211_rtw_set_mac_acl,
+ #endif
+ 
+-	.add_station = cfg80211_rtw_add_station,
+-	.del_station = cfg80211_rtw_del_station,
+-	.change_station = cfg80211_rtw_change_station,
+-	.dump_station = cfg80211_rtw_dump_station,
++	.add_station = RTW_OPS_STA(cfg80211_rtw_add_station),
++	.del_station = RTW_OPS_STA(cfg80211_rtw_del_station),
++	.change_station = RTW_OPS_STA(cfg80211_rtw_change_station),
++	.dump_station = RTW_OPS_STA(cfg80211_rtw_dump_station),
+ 	.change_bss = cfg80211_rtw_change_bss,
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 29))
+ 	.set_txq_params = cfg80211_rtw_set_txq_params,
+@@ -10274,7 +10466,7 @@ static struct cfg80211_ops rtw_cfg80211_ops = {
+ #endif
+ 
+ #ifdef CONFIG_P2P
+-	.remain_on_channel = cfg80211_rtw_remain_on_channel,
++	.remain_on_channel = RTW_OPS_ROC(cfg80211_rtw_remain_on_channel),
+ 	.cancel_remain_on_channel = cfg80211_rtw_cancel_remain_on_channel,
+ 	#if defined(RTW_DEDICATED_P2P_DEVICE)
+ 	.start_p2p_device = cfg80211_rtw_start_p2p_device,
+@@ -10287,7 +10479,7 @@ static struct cfg80211_ops rtw_cfg80211_ops = {
+ #endif
+ 
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
+-	.mgmt_tx = cfg80211_rtw_mgmt_tx,
++	.mgmt_tx = RTW_OPS_MGMT_TX(cfg80211_rtw_mgmt_tx),
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5,8,0)) || (RHEL_RELEASE_CODE >= RHEL_RELEASE_VERSION(8,0))
+ 	.update_mgmt_frame_registrations = cfg80211_rtw_update_mgmt_frame_register,
+ #else
+diff --git a/os_dep/linux/ioctl_linux.c b/os_dep/linux/ioctl_linux.c
+index c577611..203fd60 100644
+--- a/os_dep/linux/ioctl_linux.c
++++ b/os_dep/linux/ioctl_linux.c
+@@ -33,6 +33,7 @@ extern int rtw_ht_enable;
+ #endif
+ 
+ #define RTL_IOCTL_WPA_SUPPLICANT	(SIOCIWFIRSTPRIV+30)
++#define RTW_PRIV_ARG_MAX	1024	/* set_args size of the priv set/get ioctls */
+ 
+ #define SCAN_ITEM_SIZE 768
+ #define MAX_CUSTOM_LEN 64
+@@ -3088,7 +3089,7 @@ static int rtw_wx_set_enc_ext(struct net_device *dev,
+ 		goto exit;
+ 	}
+ 
+-	strncpy((char *)param->u.crypt.alg, alg_name, IEEE_CRYPT_ALG_NAME_LEN);
++	rtw_strncpy((char *)param->u.crypt.alg, alg_name, IEEE_CRYPT_ALG_NAME_LEN);
+ 
+ 	if (pext->ext_flags & IW_ENCODE_EXT_SET_TX_KEY)
+ 		param->u.crypt.set_tx = 1;
+@@ -5772,7 +5773,7 @@ static int rtw_rereg_nd_name(struct net_device *dev,
+ #endif
+ 			reg_ifname = padapter->registrypriv.if2name;
+ 
+-		strncpy(rereg_priv->old_ifname, reg_ifname, IFNAMSIZ);
++		rtw_strncpy(rereg_priv->old_ifname, reg_ifname, IFNAMSIZ);
+ 		rereg_priv->old_ifname[IFNAMSIZ - 1] = 0;
+ 	}
+ 
+@@ -5797,7 +5798,7 @@ static int rtw_rereg_nd_name(struct net_device *dev,
+ 		/* rtw_ips_mode_req(&padapter->pwrctrlpriv, rereg_priv->old_ips_mode); */
+ 	}
+ 
+-	strncpy(rereg_priv->old_ifname, new_ifname, IFNAMSIZ);
++	rtw_strncpy(rereg_priv->old_ifname, new_ifname, IFNAMSIZ);
+ 	rereg_priv->old_ifname[IFNAMSIZ - 1] = 0;
+ 
+ 	if (_rtw_memcmp(new_ifname, "disable%d", 9) == _TRUE) {
+@@ -10262,6 +10263,9 @@ static int rtw_priv_set(struct net_device *dev,
+ 
+ 	if (subcmd < MP_NULL) {
+ #ifdef CONFIG_MP_INCLUDED
++		/* the MP handlers size stack arrays from wrqu->length */
++		if (wrqu->length > RTW_PRIV_ARG_MAX)
++			return -E2BIG;
+ 		rtw_priv_mp_set(dev, info, wdata, extra);
+ #endif
+ 		return 0;
+@@ -10328,6 +10332,9 @@ static int rtw_priv_get(struct net_device *dev,
+ 
+ 	if (subcmd < MP_NULL) {
+ #ifdef CONFIG_MP_INCLUDED
++		/* the MP handlers size stack arrays from wrqu->length */
++		if (wrqu->length > RTW_PRIV_ARG_MAX)
++			return -E2BIG;
+ 		rtw_priv_mp_get(dev, info, wdata, extra);
+ #endif
+ 		return 0;
+@@ -12335,13 +12342,49 @@ static struct iw_statistics *rtw_get_wireless_stats(struct net_device *dev)
+ #endif
+ 
+ #ifdef CONFIG_WIRELESS_EXT
++/*
++ * WEXT checks CAP_NET_ADMIN only for even ("set") private ioctl numbers and
++ * lets any local user call odd ("get") ones, without a length check. This
++ * driver has register, RF and efuse writes, MP factory test (continuous TX)
++ * and its debug port behind odd numbers, and the MP handlers size stack
++ * arrays from the caller's length. The kernel gets this gate in front of
++ * every private handler instead. The driver's own SIOCDEVPRIVATE path,
++ * which the kernel limits to CAP_NET_ADMIN, keeps using the table directly.
++ */
++static int rtw_priv_admin_only(struct net_device *dev, struct iw_request_info *info,
++	union iwreq_data *wrqu, char *extra)
++{
++	unsigned int idx;
++
++	if (!capable(CAP_NET_ADMIN))
++		return -EPERM;
++	if (!info || info->cmd < SIOCIWFIRSTPRIV)
++		return -EINVAL;
++	idx = info->cmd - SIOCIWFIRSTPRIV;
++	if (idx >= ARRAY_SIZE(rtw_private_handler) || !rtw_private_handler[idx])
++		return -EOPNOTSUPP;
++	return rtw_private_handler[idx](dev, info, wrqu, extra);
++}
++
++/* NULL wherever rtw_private_handler is NULL, so the kernel still falls back
++ * to the driver's ndo ioctl there (0x1C is hostapd's) */
++static iw_handler rtw_private_handler_gated[ARRAY_SIZE(rtw_private_handler)];
++
++void rtw_wext_private_gate_init(void)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(rtw_private_handler); i++)
++		rtw_private_handler_gated[i] = rtw_private_handler[i] ? rtw_priv_admin_only : NULL;
++}
++
+ struct iw_handler_def rtw_handlers_def = {
+ 	.standard = rtw_handlers,
+ 	.num_standard = sizeof(rtw_handlers) / sizeof(iw_handler),
+ #if (LINUX_VERSION_CODE < KERNEL_VERSION(2, 6, 33)) || defined(CONFIG_WEXT_PRIV)
+-	.private = rtw_private_handler,
++	.private = rtw_private_handler_gated,
+ 	.private_args = (struct iw_priv_args *)rtw_private_args,
+-	.num_private = sizeof(rtw_private_handler) / sizeof(iw_handler),
++	.num_private = ARRAY_SIZE(rtw_private_handler_gated),
+ 	.num_private_args = sizeof(rtw_private_args) / sizeof(struct iw_priv_args),
+ #endif
+ #if WIRELESS_EXT >= 17
+diff --git a/os_dep/linux/ioctl_mp.c b/os_dep/linux/ioctl_mp.c
+index a459afb..8807955 100644
+--- a/os_dep/linux/ioctl_mp.c
++++ b/os_dep/linux/ioctl_mp.c
+@@ -557,15 +557,15 @@ int rtw_mp_txpower_index(struct net_device *dev,
+ 		sprintf(extra, "patha=%d", txpower_inx);
+ 		if (phal_data->rf_type > RF_1T2R) {
+ 			txpower_inx = mpt_ProQueryCalTxPower(padapter, 1);
+-			sprintf(extra, "%s,pathb=%d", extra, txpower_inx);
++			sprintf(extra + strlen(extra), ",pathb=%d", txpower_inx);
+ 		}
+ 		if (phal_data->rf_type > RF_2T4R) {
+ 			txpower_inx = mpt_ProQueryCalTxPower(padapter, 2);
+-			sprintf(extra, "%s,pathc=%d", extra, txpower_inx);
++			sprintf(extra + strlen(extra), ",pathc=%d", txpower_inx);
+ 		}
+ 		if (phal_data->rf_type > RF_3T4R) {
+ 			txpower_inx = mpt_ProQueryCalTxPower(padapter, 3);
+-			sprintf(extra, "%s,pathd=%d", extra, txpower_inx);
++			sprintf(extra + strlen(extra), ",pathd=%d", txpower_inx);
+ 		}
+ 	}
+ 	wrqu->length = strlen(extra);
+@@ -2144,11 +2144,11 @@ int rtw_efuse_mask_file(struct net_device *dev,
+ 		 } while (count < 64);
+ 
+ 		for (i = 0; i < count; i++)
+-			sprintf(extra, "%s:%02x", extra, maskfileBuffer[i]);
++			sprintf(extra + strlen(extra), ":%02x", maskfileBuffer[i]);
+ 
+ 		padapter->registrypriv.bFileMaskEfuse = _TRUE;
+ 
+-		sprintf(extra, "%s\nLoad Efuse Mask data %d hex ok\n", extra, count);
++		sprintf(extra + strlen(extra), "\nLoad Efuse Mask data %d hex ok\n", count);
+ 		wrqu->data.length = strlen(extra);
+ 		return 0;
+ 	}
+@@ -2572,11 +2572,11 @@ todo:
+ 			if ((pMptCtx->mptOutBuf[i] == 0x00) && (pMptCtx->mptOutBuf[i + 1] == 0x00))
+ 				goto exit;
+ 
+-			sprintf(extra, "%s %d ", extra, (pMptCtx->mptOutBuf[i] & 0x1f));
++			sprintf(extra + strlen(extra), " %d ", (pMptCtx->mptOutBuf[i] & 0x1f));
+ 		}
+ 	} else {
+ 		for (i = 4; i < pMptCtx->mptOutLen; i++)
+-			sprintf(extra, "%s 0x%x ", extra, pMptCtx->mptOutBuf[i]);
++			sprintf(extra + strlen(extra), " 0x%x ", pMptCtx->mptOutBuf[i]);
+ 	}
+ 
+ exit:
+diff --git a/os_dep/linux/os_intfs.c b/os_dep/linux/os_intfs.c
+index 9c5d377..5857ca2 100644
+--- a/os_dep/linux/os_intfs.c
++++ b/os_dep/linux/os_intfs.c
+@@ -1429,12 +1429,30 @@ u16 rtw_recv_select_queue(struct sk_buff *skb)
+ 
+ #endif
+ 
++#ifdef RTW_NO_NDO_DO_IOCTL
++/*
++ * Linux 7.4 removed ndo_do_ioctl. Its SIOCDEVPRIVATE commands still reach
++ * rtw_ioctl() through ndo_siocdevprivate; the kernel no longer forwards the
++ * legacy wext-range hostapd/wpa_supplicant ioctls (nl80211 replaces them).
++ */
++static int rtw_siocdevprivate(struct net_device *ndev, struct ifreq *rq,
++	void __user *data, int cmd)
++{
++	return rtw_ioctl(ndev, rq, cmd);
++}
++#define RTW_NDO_IOCTL_FIELD	ndo_siocdevprivate
++#define RTW_NDO_IOCTL_FN	rtw_siocdevprivate
++#else
++#define RTW_NDO_IOCTL_FIELD	ndo_do_ioctl
++#define RTW_NDO_IOCTL_FN	rtw_ioctl
++#endif
++
+ static u8 is_rtw_ndev(struct net_device *ndev)
+ {
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 29))
+ 	return ndev->netdev_ops
+-		&& ndev->netdev_ops->ndo_do_ioctl
+-		&& ndev->netdev_ops->ndo_do_ioctl == rtw_ioctl;
++		&& ndev->netdev_ops->RTW_NDO_IOCTL_FIELD
++		&& ndev->netdev_ops->RTW_NDO_IOCTL_FIELD == RTW_NDO_IOCTL_FN;
+ #else
+ 	return ndev->do_ioctl
+ 		&& ndev->do_ioctl == rtw_ioctl;
+@@ -1468,7 +1486,7 @@ static int rtw_ndev_notifier_call(struct notifier_block *nb, unsigned long state
+ 	switch (state) {
+ 	case NETDEV_CHANGENAME:
+ 		rtw_adapter_proc_replace(ndev);
+-		strncpy(adapter->old_ifname, ndev->name, IFNAMSIZ);
++		rtw_strncpy(adapter->old_ifname, ndev->name, IFNAMSIZ);
+ 		adapter->old_ifname[IFNAMSIZ-1] = 0;
+ 		break;
+ 	#ifdef CONFIG_NEW_NETDEV_HDL
+@@ -1505,7 +1523,7 @@ int rtw_ndev_init(struct net_device *dev)
+ 
+ 	RTW_PRINT(FUNC_ADPT_FMT" if%d mac_addr="MAC_FMT"\n"
+ 		, FUNC_ADPT_ARG(adapter), (adapter->iface_id + 1), MAC_ARG(dev->dev_addr));
+-	strncpy(adapter->old_ifname, dev->name, IFNAMSIZ);
++	rtw_strncpy(adapter->old_ifname, dev->name, IFNAMSIZ);
+ 	adapter->old_ifname[IFNAMSIZ - 1] = '\0';
+ 	rtw_adapter_proc_init(dev);
+ 
+@@ -1534,7 +1552,7 @@ static const struct net_device_ops rtw_netdev_ops = {
+ 	.ndo_set_mac_address = rtw_net_set_mac_address,
+ 	.ndo_get_stats = rtw_net_get_stats,
+ #ifdef CONFIG_WIRELESS_EXT
+-	.ndo_do_ioctl = rtw_ioctl,
++	.RTW_NDO_IOCTL_FIELD = RTW_NDO_IOCTL_FN,
+ #endif
+ };
+ #endif
+@@ -1665,6 +1683,7 @@ struct net_device *rtw_init_netdev(_adapter *old_padapter)
+ 	pnetdev->watchdog_timeo = HZ * 3; /* 3 second timeout */
+ 
+ #ifdef CONFIG_WIRELESS_EXT
++	rtw_wext_private_gate_init();
+ 	pnetdev->wireless_handlers = (struct iw_handler_def *)&rtw_handlers_def;
+ #endif
+ 
+@@ -2822,7 +2841,7 @@ static const struct net_device_ops rtw_netdev_vir_if_ops = {
+ 	.ndo_set_mac_address = rtw_net_set_mac_address,
+ 	.ndo_get_stats = rtw_net_get_stats,
+ #ifdef CONFIG_WIRELESS_EXT
+-	.ndo_do_ioctl = rtw_ioctl,
++	.RTW_NDO_IOCTL_FIELD = RTW_NDO_IOCTL_FN,
+ #endif
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 35))
+ 	.ndo_select_queue	= rtw_select_queue,
+diff --git a/os_dep/linux/rtw_proc.c b/os_dep/linux/rtw_proc.c
+index 3737f16..ed703f1 100644
+--- a/os_dep/linux/rtw_proc.c
++++ b/os_dep/linux/rtw_proc.c
+@@ -61,6 +61,19 @@ inline struct proc_dir_entry *rtw_proc_create_dir(const char *name, struct proc_
+ 	return entry;
+ }
+ 
++/*
++ * Upstream created every entry 0666: any local user could write chip
++ * registers (write_reg), efuse/RF state and channel plans, and read the
++ * hardware key cache. Writes are root-only; the key cache dumps are
++ * root-only for reading too, since they show the live session keys.
++ */
++static umode_t rtw_proc_entry_mode(const char *name)
++{
++	if (strcmp(name, "sec_cam") == 0 || strcmp(name, "sec_cam_cache") == 0)
++		return S_IFREG | S_IRUSR | S_IWUSR;
++	return S_IFREG | S_IRUGO | S_IWUSR;
++}
++
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0))
+ inline struct proc_dir_entry *rtw_proc_create_entry(const char *name, struct proc_dir_entry *parent,
+ 	const struct proc_ops *pops, void * data)
+@@ -72,11 +85,11 @@ inline struct proc_dir_entry *rtw_proc_create_entry(const char *name, struct pro
+ 	struct proc_dir_entry *entry;
+ 
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0))
+-	entry = proc_create_data(name,  S_IFREG | S_IRUGO | S_IWUGO, parent, pops, data);
++	entry = proc_create_data(name, rtw_proc_entry_mode(name), parent, pops, data);
+ #elif (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 26))
+-	entry = proc_create_data(name,  S_IFREG | S_IRUGO | S_IWUGO, parent, fops, data);
++	entry = proc_create_data(name, rtw_proc_entry_mode(name), parent, fops, data);
+ #else
+-	entry = create_proc_entry(name, S_IFREG | S_IRUGO | S_IWUGO, parent);
++	entry = create_proc_entry(name, rtw_proc_entry_mode(name), parent);
+ 	if (entry) {
+ 		entry->data = data;
+ 		entry->proc_fops = fops;
+@@ -2236,11 +2249,12 @@ static void *proc_next_tx_power_idx(struct seq_file *m, void *v, loff_t *pos)
+ 		path++;
+ 	}
+ 
++	/* advance *pos even past the end: seq_file warns if .next leaves it */
++	*pos = (path << 8) | rs;
++
+ 	if (path >= RF_PATH_MAX)
+ 		return NULL;
+ 
+-	*pos = (path << 8) | rs;
+-
+ 	return pos;
+ }
+ 
+diff --git a/os_dep/linux/usb_intf.c b/os_dep/linux/usb_intf.c
+index 8dddad3..0bca269 100644
+--- a/os_dep/linux/usb_intf.c
++++ b/os_dep/linux/usb_intf.c
+@@ -796,7 +796,7 @@ static void process_spec_devid(const struct usb_device_id *pdid)
+ 		/* It is used to distinguish between normal and PC-side wifi dongle/module. */
+ 		if ((pdid->idVendor == vid) && (pdid->idProduct == pid) && (flags & SPEC_DEV_ID_ASSIGN_IFNAME)) {
+ 			extern char *ifname;
+-			strncpy(ifname, "wlan10", 6);
++			rtw_strncpy(ifname, "wlan10", 6);
+ 			/* RTW_INFO("%s()-%d: ifname=%s, vid=%04X, pid=%04X\n", __FUNCTION__, __LINE__, ifname, vid, pid); */
+ 		}
+ #endif /* RTK_DMP_PLATFORM */
+diff --git a/os_dep/osdep_service.c b/os_dep/osdep_service.c
+index 02d313d..4eeef51 100644
+--- a/os_dep/osdep_service.c
++++ b/os_dep/osdep_service.c
+@@ -1199,7 +1199,7 @@ u32 _rtw_down_sema(_sema *sema)
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 17, 0)
+ inline void thread_exit(_completion *comp)
+ #else
+-inline void kthread_thread_exit(_completion *comp)
++__noreturn void kthread_thread_exit(_completion *comp)
+ #endif
+ {
+ #ifdef PLATFORM_LINUX
